@@ -1453,3 +1453,451 @@
         showToast('Error saving farmer details.', 'error');
       }
     }
+[07-12-2026 09:45] Manish Sarma: function renderKishanCards() {
+      const container = document.getElementById('kishan-cards-list');
+      const badge = document.getElementById('kishan-total-badge');
+      if (!container) return;
+      if (badge) badge.textContent = ${state.farmers.length} Farmers;
+
+      container.innerHTML = state.farmers.map((f) => {
+        const vegNames = (f.vegIds || []).map((vid) => {
+          const v = state.vegetables.find((item) => item.id === vid);
+          return v ? ${v.english} (${v.assamese}) : vid;
+        });
+
+        return 
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-800 text-white">${f.id}</span>
+                <span class="text-[11px] font-bold text-slate-500">🌾 ${f.harvestTime || 'Morning Harvest'}</span>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 mt-2">${f.name}</h3>
+              <p class="text-xs text-slate-600 mt-0.5">📍 Village: <strong class="font-bold">${f.village}</strong></p>
+              <p class="text-xs text-slate-600 mt-0.5">📞 Phone: <span class="font-mono font-bold">${f.phone}</span></p>
+              <div class="mt-2.5 flex flex-wrap gap-1">
+                ${vegNames.length ? vegNames.map((vn) => <span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 font-medium">${vn}</span>).join('') : '<span class="text-[11px] text-slate-400">No vegetables assigned</span>'}
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
+              <button type="button" onclick="selectFarmerForEdit('${f.id}')" class="text-xs font-bold text-violet-900 bg-violet-100 hover:bg-violet-200 px-2.5 py-1.5 rounded-lg transition">✏️ Edit</button>
+              <button type="button" onclick="filterHomeByFarmer('${f.id}')" class="text-xs font-bold text-slate-700 hover:text-slate-900 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 transition">View Veg →</button>
+            </div>
+          </div>
+        ;
+      }).join('');
+    }
+
+    function selectFarmerForEdit(farmerId) {
+      const sel = document.getElementById('kishan-edit-select');
+      if (sel) {
+        sel.value = farmerId;
+        onKishanSelectChange();
+        document.getElementById('kishan-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function filterHomeByFarmer(farmerId) {
+      switchTab('home');
+      const filterEl = document.getElementById('veg-farmer-filter');
+      if (filterEl) {
+        filterEl.value = farmerId;
+        renderVegetableGrid();
+      }
+    }
+
+    function toggleOnlinePaymentBox() {
+      const payRadio = document.querySelector('input[name="payMethod"]:checked');
+      const box = document.getElementById('online-payment-box');
+      if (!box) return;
+      box.classList.toggle('hidden', !(payRadio && payRadio.value.includes('Online')));
+    }
+
+    function renderOrderSection() {
+      renderCartItemsList();
+      renderSavedCustomersList();
+      toggleOnlinePaymentBox();
+    }
+
+    function renderCartItemsList() {
+      const listEl = document.getElementById('cart-items-list');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const deliveryEl = document.getElementById('cart-delivery');
+      const grandEl = document.getElementById('cart-grand-total');
+      if (!listEl) return;
+
+      const { entries, subtotal, deliveryFee, grandTotal, isFreeDelivery } = getCartTotals();
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs text-slate-500 space-y-2"><p class="font-bold">Your basket is empty.</p><button type="button" onclick="switchTab('home')" class="px-3.5 py-1.5 rounded-lg bg-violet-200 text-violet-950 font-bold">Select
+[07-12-2026 09:45] Manish Sarma: Vegetables</button></div>;
+      } else {
+        listEl.innerHTML = Object.entries(state.cart).map(([key, item]) => 
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="min-w-0">
+              <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${item.label}</p>
+              <p class="text-[11px] text-slate-500"><span class="font-mono font-bold text-sky-900">${item.farmerId}</span> • ${formatQty(item.qty, item.unitLabel)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateCartEntryQty('${key}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-xs hover:bg-slate-100">−</button>
+              <span class="text-xs font-bold text-slate-900 min-w-[44px] text-center">₹${item.price}</span>
+              <button type="button" onclick="updateCartEntryQty('${key}', 1)" class="w-7 h-7 rounded-lg bg-violet-200 text-violet-950 font-bold text-xs hover:bg-violet-300 border border-violet-300">+</button>
+            </div>
+          </div>
+        ).join('');
+      }
+
+      if (subtotalEl) subtotalEl.textContent = ₹${subtotal};
+      if (deliveryEl) {
+        if (subtotal === 0) {
+          deliveryEl.textContent = '₹0';
+          deliveryEl.className = 'font-bold text-slate-500';
+        } else if (isFreeDelivery) {
+          deliveryEl.textContent = 'FREE (₹0)';
+          deliveryEl.className = 'font-bold text-emerald-700';
+        } else {
+          deliveryEl.textContent = ₹${deliveryFee};
+          deliveryEl.className = 'font-bold text-amber-800';
+        }
+      }
+      if (grandEl) grandEl.textContent = ₹${grandTotal};
+    }
+
+    function getCustomerFormData() {
+      const confirmRadio = document.querySelector('input[name="confirmMethod"]:checked');
+      const payRadio = document.querySelector('input[name="payMethod"]:checked');
+      const upiRef = (document.getElementById('cust-upi-ref')?.value || '').trim();
+      const basePay = payRadio ? payRadio.value : 'Cash on Delivery (COD)';
+      const fullPay = upiRef && basePay.includes('Online') ? ${basePay} [Ref: ${upiRef}] : basePay;
+
+      return {
+        name: (document.getElementById('cust-name')?.value || '').trim(),
+        phone: (document.getElementById('cust-phone')?.value || '').trim(),
+        village: (document.getElementById('cust-village')?.value || '').trim(),
+        moreDetails: (document.getElementById('cust-more')?.value || '').trim(),
+        slot: document.getElementById('cust-slot')?.value || '7:00 AM – 8:00 AM',
+        confirmMethod: confirmRadio ? confirmRadio.value : 'WhatsApp',
+        payMethod: fullPay
+      };
+    }
+
+    function handleOrderSubmit(event) {
+      event.preventDefault();
+      try {
+        const { entries, subtotal, deliveryFee, grandTotal } = getCartTotals();
+        if (entries.length === 0) {
+          showToast('Please select at least one vegetable or combo first.', 'error');
+          return;
+        }
+        const cust = getCustomerFormData();
+        if (!cust.name || !cust.phone || !cust.village) {
+          showToast('Please fill Customer Name, Phone and Village/Colony.', 'error');
+          return;
+        }
+
+        const existingIdx = state.customers.findIndex((c) => c.phone === cust.phone || c.name.toLowerCase() === cust.name.toLowerCase());
+        if (existingIdx !== -1) state.customers[existingIdx] = { ...state.customers[existingIdx], ...cust };
+        else state.customers.unshift({ id: CUST-${Date.now().toString().slice(-4)}, ...cust });
+
+        const orderId = ORD-${101 + state.orders.length}`;
+        state.orders.unshift({
+          orderId,
+          createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+[07-12-2026 09:45] Manish Sarma: customer: cust,
+          items: entries.map((i) => ({ ...i })),
+          subtotal,
+          deliveryFee,
+          total: grandTotal
+        });
+        state.selectedSlipOrderId = orderId;
+        saveState();
+        renderSavedCustomersList();
+        showToast(Order ${orderId} confirmed!);
+        switchTab('slip');
+      } catch (err) {
+        console.error(err);
+        showToast('Error saving order.', 'error');
+      }
+    }
+
+    function shareOrderOnWhatsApp() {
+      const { entries, subtotal, deliveryFee, grandTotal, isFreeDelivery } = getCartTotals();
+      if (entries.length === 0) {
+        showToast('Add vegetables before sharing on WhatsApp.', 'error');
+        return;
+      }
+      const cust = getCustomerFormData();
+      const deliveryText = isFreeDelivery ? 'FREE (₹0)' : ₹${deliveryFee};
+      const lines = [
+        '❄️ *Frevege — Fresh Vegetable Order*',
+        Customer: ${cust.name || '—'} (${cust.phone || '—'}),
+        Colony/Village: ${cust.village || '—'} ${cust.moreDetails ? '(' + cust.moreDetails + ')' : ''},
+        Slot: ${cust.slot} | Confirm: ${cust.confirmMethod},
+        Payment: ${cust.payMethod},
+        ...entries.map((i) => • ${i.label} — ${formatQty(i.qty, i.unitLabel)} [ID: ${i.farmerId}] = ₹${i.price}),
+        Subtotal: ₹${subtotal} | Delivery: ${deliveryText} | *Total: ₹${grandTotal}*
+      ];
+      window.open(https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderSavedCustomersList() {
+      const el = document.getElementById('saved-customers-list');
+      if (!el) return;
+      if (!state.customers.length) {
+        el.innerHTML = '<p class="text-xs text-slate-400">No saved customers yet.</p>';
+        return;
+      }
+      el.innerHTML = state.customers.map((c, idx) => 
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${c.name}</p>
+            <p class="text-[11px] text-slate-600 truncate">📞 ${c.phone} • ${c.village}</p>
+          </div>
+          <button type="button" onclick="loadCustomerToForm(${idx})" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-950 border border-violet-300 transition shrink-0">Load</button>
+        </div>
+      ).join('');
+    }
+
+    function loadCustomerToForm(idx) {
+      const c = state.customers[idx];
+      if (!c) return;
+      document.getElementById('cust-name').value = c.name || '';
+      document.getElementById('cust-phone').value = c.phone || '';
+      document.getElementById('cust-village').value = c.village || '';
+      document.getElementById('cust-more').value = c.moreDetails || '';
+      if (document.getElementById('cust-slot') && c.slot) document.getElementById('cust-slot').value = c.slot;
+      showToast(Loaded ${c.name}'s details., 'info');
+    }
+
+    function renderPackingSlip() {
+      const select = document.getElementById('slip-order-select');
+      if (!select) return;
+      const { entries, subtotal, deliveryFee, grandTotal } = getCartTotals();
+      const custPreview = getCustomerFormData();
+
+      select.innerHTML = '';
+      if (entries.length > 0) {
+        const liveOpt = document.createElement('option');
+        liveOpt.value = 'LIVE_CART';
+        liveOpt.textContent = ⚡ Current Basket Preview (₹${grandTotal});
+        select.appendChild(liveOpt);
+      }
+
+      state.orders.forEach((ord) => {
+        const opt = document.createElement('option');
+        opt.value = ord.orderId;
+        opt.textContent = ${ord.orderId} — ${ord.customer.name} (₹${ord.total});
+        select.appendChild(opt);
+      });
+
+      if (state.selectedSlipOrderId && [...select.options].some((o) => o.value === state.selectedSlipOrderId)) {
+        select.value = state.selectedSlipOrderId;
+      } else if (select.options.length > 0) {
+        select.value = select.options[0].value;
+      }
+[07-12-2026 09:45] Manish Sarma: const chosenValue = select.value;
+      state.selectedSlipOrderId = chosenValue;
+
+      const slipData = chosenValue === 'LIVE_CART'
+        ? {
+            orderId: 'LIVE-PREVIEW',
+            createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+            customer: {
+              name: custPreview.name || 'Customer Name',
+              phone: custPreview.phone || 'Phone',
+              village: custPreview.village || 'Village / Colony',
+              moreDetails: custPreview.moreDetails || '',
+              slot: custPreview.slot,
+              confirmMethod: custPreview.confirmMethod,
+              payMethod: custPreview.payMethod
+            },
+            items: entries,
+            subtotal,
+            deliveryFee,
+            total: grandTotal
+          }
+        : state.orders.find((o) => o.orderId === chosenValue) || state.orders[0];
+
+      if (!slipData) return;
+
+      document.getElementById('slip-order-id').textContent = #${slipData.orderId};
+      document.getElementById('slip-date').textContent = slipData.createdAt || '';
+      document.getElementById('slip-cust-name').textContent = slipData.customer.name || '—';
+      document.getElementById('slip-cust-phone').textContent = slipData.customer.phone ? 📞 ${slipData.customer.phone} : '';
+      document.getElementById('slip-cust-village').textContent = slipData.customer.village || '—';
+      document.getElementById('slip-cust-more').textContent = slipData.customer.moreDetails || '';
+      document.getElementById('slip-cust-confirm').textContent = ${slipData.customer.slot || ''} • ${slipData.customer.confirmMethod || ''};
+      document.getElementById('slip-cust-pay').textContent = slipData.customer.payMethod || 'Cash on Delivery (COD)';
+
+      const tbody = document.getElementById('slip-items-tbody');
+      if (tbody) {
+        tbody.innerHTML = !slipData.items || !slipData.items.length
+          ? '<tr><td colspan="4" class="py-4 text-center text-slate-400">No items</td></tr>'
+          : slipData.items.map((item) => 
+              <tr>
+                <td class="py-2 pr-2 font-bold text-slate-900">${item.label}</td>
+                <td class="py-2 px-2 font-mono text-xs font-bold text-sky-900">${item.farmerId}</td>
+                <td class="py-2 px-2 text-slate-700">${formatQty(item.qty, item.unitLabel)}</td>
+                <td class="py-2 pl-2 text-right font-bold text-slate-900">₹${item.price}</td>
+              </tr>
+            ).join('');
+      }
+
+      document.getElementById('slip-subtotal').textContent = ₹${slipData.subtotal};
+      document.getElementById('slip-delivery').textContent = slipData.deliveryFee === 0 ? 'FREE (₹0)' : ₹${slipData.deliveryFee};
+      document.getElementById('slip-total').textContent = ₹${slipData.total};
+    }
+
+    function renderDailyRatesSection() {
+      const comboInput = document.getElementById('admin-combo-price');
+      const freeLimitInput = document.getElementById('admin-free-limit');
+      const delFeeInput = document.getElementById('admin-delivery-fee');
+      if (comboInput) comboInput.value = DAILY_COMBO.price;
+      if (freeLimitInput) freeLimitInput.value = FREE_DELIVERY_THRESHOLD;
+      if (delFeeInput) delFeeInput.value = STANDARD_DELIVERY_FEE;
+
+      const tbody = document.getElementById('daily-rates-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = state.vegetables.map((veg) => {
+        const farmerOptions = state.farmers.map((f) => <option value="${f.id}" ${f.id === veg.farmerId ? 'selected' : ''}>${f.id}</option>).join('');
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-2 font-bold text-slate-900">
+              ${veg.emoji || '🥬'} ${veg.english} <span class="block text-[11px] font-normal text-slate-500">${veg.hindi} • ${veg.assamese}</span>
+[07-12-2026 09:45] Manish Sarma: </td>
+            <td class="py-2.5 px-2">
+              <select data-rate-farmer="${veg.id}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-xs font-bold">${farmerOptions}</select>
+            </td>
+            <td class="py-2.5 px-2 text-xs font-bold text-slate-600">${formatQty(veg.step, veg.unitLabel)}</td>
+            <td class="py-2.5 px-2">
+              <div class="inline-flex items-center border border-slate-300 rounded-lg bg-white px-2 py-1">
+                <span class="text-xs font-bold text-slate-500 mr-1">₹</span>
+                <input type="number" min="1" data-rate-price="${veg.id}" value="${veg.pricePerStep}" class="w-16 font-bold text-sm text-slate-900 focus:outline-none" />
+              </div>
+            </td>
+            <td class="py-2.5 px-2">
+              <input type="checkbox" data-rate-top="${veg.id}" ${veg.topRated ? 'checked' : ''} class="w-4 h-4 accent-violet-600 cursor-pointer" />
+            </td>
+            <td class="py-2.5 px-2">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold">
+                <input type="checkbox" data-rate-stock="${veg.id}" ${veg.inStock !== false ? 'checked' : ''} class="w-4 h-4 accent-emerald-600" />
+                <span>${veg.inStock !== false ? 'In Stock' : 'Out'}</span>
+              </label>
+            </td>
+          </tr>
+        ;
+      }).join('');
+    }
+
+    function saveAllDailyRates() {
+      try {
+        const comboVal = parseFloat(document.getElementById('admin-combo-price')?.value);
+        const freeLimitVal = parseFloat(document.getElementById('admin-free-limit')?.value);
+        const delFeeVal = parseFloat(document.getElementById('admin-delivery-fee')?.value);
+
+        if (!isNaN(comboVal) && comboVal > 0) DAILY_COMBO.price = Math.round(comboVal);
+        if (!isNaN(freeLimitVal) && freeLimitVal >= 0) FREE_DELIVERY_THRESHOLD = Math.round(freeLimitVal);
+        if (!isNaN(delFeeVal) && delFeeVal >= 0) STANDARD_DELIVERY_FEE = Math.round(delFeeVal);
+
+        state.vegetables.forEach((veg) => {
+          const priceInput = document.querySelector([data-rate-price="${veg.id}"]);
+          const farmerSelect = document.querySelector([data-rate-farmer="${veg.id}"]);
+          const topCheckbox = document.querySelector([data-rate-top="${veg.id}"]);
+          const stockCheckbox = document.querySelector([data-rate-stock="${veg.id}"]`);
+
+          if (priceInput) {
+            const newPrice = parseFloat(priceInput.value);
+            if (!isNaN(newPrice) && newPrice > 0) veg.pricePerStep = Math.round(newPrice);
+          }
+          if (farmerSelect && farmerSelect.value) veg.farmerId = farmerSelect.value;
+          if (topCheckbox) veg.topRated = topCheckbox.checked;
+          if (stockCheckbox) veg.inStock = stockCheckbox.checked;
+
+          if (state.cart[veg.id]) {
+            if (veg.inStock === false) delete state.cart[veg.id];
+            else {
+              state.cart[veg.id].price = getItemPrice(veg, state.cart[veg.id].qty);
+              state.cart[veg.id].farmerId = veg.farmerId;
+            }
+          }
+        });
+
+        if (state.cart[DAILY_COMBO.id]) {
+          state.cart[DAILY_COMBO.id].price = state.cart[DAILY_COMBO.id].qty * DAILY_COMBO.price;
+        }
+
+        saveState();
+        renderDailyRatesSection();
+        renderTopRatedSection();
+        renderVegetableGrid();
+        updateCartSummaryUI();
+        showToast('✅ Daily rates and stock saved!');
+      } catch (err) {
+        console.error(err);
+        showToast('Error saving rates.', 'error');
+      }
+    }
+
+    function resetDefaultRates() {
+      DAILY_COMBO.price = 165;
+      FREE_DELIVERY_THRESHOLD = 250;
+      STANDARD_DELIVERY_FEE = 20;
+      state.vegetables = JSON.parse(JSON.stringify(INITIAL_VEGETABLES));
+      saveState();
+      renderDailyRatesSection();
+      renderTopRatedSection();
+      renderVegetableGrid();
+      updateCartSummaryUI();
+      showToast('Default rates restored.', 'info');
+    }
+[07-12-2026 09:45] Manish Sarma: function handleAddNewVegetable(event) {
+      event.preventDefault();
+      try {
+        const en = document.getElementById('new-veg-en').value.trim();
+        const hi = document.getElementById('new-veg-hi').value.trim();
+        const as = document.getElementById('new-veg-as').value.trim();
+        const price = parseFloat(document.getElementById('new-veg-price').value);
+        const [stepStr, unitLabel] = document.getElementById('new-veg-unit').value.split('|');
+        if (!en  !hi  !as  isNaN(price)  price <= 0) return;
+
+        state.vegetables.push({
+          id: veg-${Date.now().toString().slice(-4)},
+          english: en,
+          hindi: hi,
+          assamese: as,
+          rating: 4.8,
+          topRated: false,
+          inStock: true,
+          farmerId: state.farmers[0]?.id || 'KISAN-01',
+          village: state.farmers[0]?.village || 'Local Farm',
+          unitLabel: unitLabel || 'kg',
+          step: parseFloat(stepStr) || 0.5,
+          pricePerStep: Math.round(price),
+          emoji: '🥬',
+          note: 'Fresh seasonal harvest'
+        });
+
+        event.target.reset();
+        saveState();
+        renderDailyRatesSection();
+        renderVegetableGrid();
+        showToast(Added "${en}" to list!);
+      } catch (err) {
+        console.error(err);
+        showToast('Error adding vegetable.', 'error');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setLanguage(state.lang || 'en');
+      renderTopRatedSection();
+      renderVegetableGrid();
+      updateCartSummaryUI();
+      switchTab(state.activeTab || 'home');
+    });
+  </script>
+</body>
+</html>
+`
