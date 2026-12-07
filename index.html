@@ -1,4 +1,3 @@
-[07-12-2026 09:40] Manish Sarma: `html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,26 +6,12 @@
   <title>Frevege — Fresh Farm Vegetables (English / हिन्दी / অসমীয়া)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Normal crisp computer system font stack */
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Devanagari", "Noto Sans Bengali", sans-serif;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    /* Print styling for Packing Slip */
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #printable-slip-area, #printable-slip-area * {
-        visibility: visible;
-      }
+      body * { visibility: hidden; }
+      #printable-slip-area, #printable-slip-area * { visibility: visible; }
       #printable-slip-area {
         position: fixed;
         left: 0;
@@ -35,188 +20,137 @@
         padding: 16px;
         background: #ffffff !important;
         color: #000000 !important;
-        box-shadow: none !important;
-        border: none !important;
       }
-      .no-print {
-        display: none !important;
-      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
-<!-- Winter Theme Palette: Crisp Ice-Slate & Frost-Blue -->
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col selection:bg-violet-200 selection:text-slate-950">
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- Top Header, App Name & 3-Language Switcher -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+  <!-- Top Header & Language Switcher -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-sky-700 text-white flex items-center justify-center font-bold text-lg">
           ❄️
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">
-              <span data-i18n="appName">Frevege</span>
-            </h1>
-            <span data-i18n="pilotBadge" class="hidden sm:inline-block font-bold text-[11px] px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">
+            <h1 id="t-appName" class="font-bold text-base sm:text-lg text-slate-900">Frevege</h1>
+            <span id="t-pilotBadge" class="hidden sm:inline-block font-bold text-[11px] px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-200">
               Winter Fresh • 2–3 Colony Pilot
             </span>
           </div>
-          <p data-i18n="appTagline" class="text-xs text-slate-600">
+          <p id="t-tagline" class="text-xs text-slate-600">
             Morning Harvest • Direct Home Delivery • Farmer ID
           </p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- 3-Language Switcher: English | हिन्दी | অসমীয়া -->
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language Switcher">
-          <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
-            English
-          </button>
-          <button type="button" onclick="setLanguage('hi')" id="lang-btn-hi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
-            हिन्दी
-          </button>
-          <button type="button" onclick="setLanguage('as')" id="lang-btn-as" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">
-            অসমীয়া
-          </button>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <button type="button" id="btn-lang-en" onclick="appSetLang('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-800 text-white">English</button>
+          <button type="button" id="btn-lang-hi" onclick="appSetLang('hi')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700">हिन्दी</button>
+          <button type="button" id="btn-lang-as" onclick="appSetLang('as')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700">অসমীয়া</button>
         </div>
 
-        <!-- Basket Summary Button -->
-        <button
-          type="button"
-          onclick="switchTab('order')"
-          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-violet-100 hover:bg-violet-200 active:scale-[0.99] border border-violet-300 text-violet-950 transition text-xs sm:text-sm font-bold"
-        >
-          <span>🧺 <span data-i18n="basketLabel">Basket</span></span>
-          <span id="header-item-count" class="px-2 py-0.5 rounded-full bg-violet-600 text-white text-xs font-bold">0</span>
-          <span id="header-total-price" class="font-bold text-violet-950">₹0</span>
+        <button type="button" onclick="appSwitchTab('order')" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-violet-200 hover:bg-violet-300 border border-violet-300 text-violet-950 text-xs sm:text-sm font-bold">
+          <span>🧺 <span id="t-basket">Basket</span></span>
+          <span id="hdr-count" class="px-2 py-0.5 rounded-full bg-violet-700 text-white text-xs">0</span>
+          <span id="hdr-total" class="font-bold">₹0</span>
         </button>
       </div>
     </div>
-[07-12-2026 09:40] Manish Sarma: <!-- Main Navigation Tabs -->
-    <nav class="max-w-6xl mx-auto px-2 sm:px-6 pb-2 flex gap-1.5 sm:gap-2 overflow-x-auto" aria-label="Main Sections">
-      <button id="tab-home" type="button" onclick="switchTab('home')" class="tab-btn flex-1 min-w-[115px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-        <span>🏡</span>
-        <span data-i18n="tabHome">Home (Fresh Veg)</span>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-2 sm:px-6 pb-2 flex gap-1.5 sm:gap-2 overflow-x-auto">
+      <button type="button" id="nav-home" onclick="appSwitchTab('home')" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-sky-800 text-white">
+        🏡 <span id="t-tabHome">Home</span>
       </button>
-      <button id="tab-kishan" type="button" onclick="switchTab('kishan')" class="tab-btn flex-1 min-w-[115px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-        <span>🪪</span>
-        <span data-i18n="tabKishan">Farmer ID (Kishan)</span>
+      <button type="button" id="nav-kishan" onclick="appSwitchTab('kishan')" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-800 hover:bg-slate-200">
+        🪪 <span id="t-tabKishan">Farmer ID</span>
       </button>
-      <button id="tab-order" type="button" onclick="switchTab('order')" class="tab-btn flex-1 min-w-[125px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-        <span>📋</span>
-        <span data-i18n="tabOrder">Order & Public ID</span>
+      <button type="button" id="nav-order" onclick="appSwitchTab('order')" class="flex-1 min-w-[115px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-800 hover:bg-slate-200">
+        📋 <span id="t-tabOrder">Order</span>
       </button>
-      <button id="tab-slip" type="button" onclick="switchTab('slip')" class="tab-btn flex-1 min-w-[115px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-        <span>🖨️</span>
-        <span data-i18n="tabSlip">Packing Slip</span>
+      <button type="button" id="nav-slip" onclick="appSwitchTab('slip')" class="flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-800 hover:bg-slate-200">
+        🖨️ <span id="t-tabSlip">Packing Slip</span>
       </button>
-      <button id="tab-rates" type="button" onclick="switchTab('rates')" class="tab-btn flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-        <span>🏷️</span>
-        <span data-i18n="tabRates">Daily Rates (Edit)</span>
+      <button type="button" id="nav-rates" onclick="appSwitchTab('rates')" class="flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-800 hover:bg-slate-200">
+        🏷️ <span id="t-tabRates">Daily Rates</span>
       </button>
     </nav>
   </header>
 
-  <!-- Toast Banner -->
-  <div id="status-toast" class="hidden fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-96 z-50 rounded-2xl p-3.5 shadow-lg border text-sm font-bold transition-all no-print">
-    <div class="flex items-start justify-between gap-2">
-      <p id="status-toast-msg" class="leading-snug"></p>
-      <button type="button" onclick="hideToast()" class="text-xs opacity-70 hover:opacity-100 px-1.5 py-0.5 rounded">✕</button>
+  <!-- Notice Banner -->
+  <div id="notice-box" class="hidden max-w-6xl w-full mx-auto px-3 sm:px-6 pt-3 no-print">
+    <div class="rounded-xl bg-violet-100 border border-violet-300 text-violet-950 px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between gap-2">
+      <span id="notice-text"></span>
+      <button type="button" onclick="document.getElementById('notice-box').classList.add('hidden')" class="px-2 py-0.5 rounded bg-white/70">✕</button>
     </div>
   </div>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 pb-28 sm:pb-10 space-y-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 pb-24 space-y-6">
 
-    <!-- ===================================================================== -->
-    <!-- TAB 1: HOME PAGE                                                      -->
-    <!-- ===================================================================== -->
-    <section id="section-home" class="space-y-6">
-
-      <!-- Winter Hero Banner + Fresh Veg Group SVG + Light Violet Order Button -->
-      <div class="rounded-2xl bg-gradient-to-br from-sky-900 via-slate-800 to-sky-950 text-white p-4 sm:p-6 shadow-md border border-sky-700/40">
+    <!-- TAB 1: HOME -->
+    <section id="page-home" class="space-y-6">
+      <!-- Hero Banner + Fresh Veg Group + Light Violet Order Button -->
+      <div class="rounded-2xl bg-gradient-to-br from-sky-900 via-slate-800 to-sky-950 text-white p-4 sm:p-6 shadow-md">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div class="lg:col-span-7 space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span data-i18n="winterBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 text-xs font-bold">
-                ❄️ Winter Morning Harvest • 100% Farm Fresh
+            <div class="flex flex-wrap gap-2">
+              <span id="t-winterTag" class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 text-xs font-bold">
+                ❄️ Winter Morning Harvest • Farm Fresh
               </span>
-              <span data-i18n="freeDeliveryHeroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-300/25 border border-violet-200/50 text-violet-100 text-xs font-bold">
+              <span id="t-freeTag" class="px-3 py-1 rounded-full bg-violet-300/25 border border-violet-200/50 text-violet-100 text-xs font-bold">
                 🚚 FREE Delivery above ₹250!
               </span>
             </div>
 
-            <h2 data-i18n="heroTitle" class="text-xl sm:text-2xl lg:text-3xl font-bold leading-snug">
+            <h2 id="t-heroTitle" class="text-xl sm:text-2xl lg:text-3xl font-bold leading-snug">
               Fresh Farm Vegetables Directly From Local Farmers
             </h2>
 
-            <p data-i18n="heroSubtitle" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-[07-12-2026 09:40] Manish Sarma: Every vegetable carries its verified <strong class="font-bold text-white">Farmer ID</strong>. Order above <strong class="font-bold text-violet-200">₹250 for FREE Home Delivery</strong> (₹20 delivery charge below ₹250). Pay via <strong class="font-bold text-white">Cash on Delivery</strong> or <strong class="font-bold text-white">Online UPI</strong>.
+            <p id="t-heroDesc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Every vegetable carries its verified Farmer ID. Order above ₹250 for FREE Home Delivery (₹20 delivery charge below ₹250). Pay via Cash on Delivery or Online UPI.
             </p>
 
-            <!-- Light Violet Order Button at the Bottom -->
-            <div class="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onclick="switchTab('order')"
-                class="py-3 px-6 rounded-xl bg-violet-200 hover:bg-violet-300 active:scale-[0.99] text-violet-950 font-bold text-sm sm:text-base transition shadow-md border border-violet-300 flex items-center gap-2"
-              >
-                <span>🛒</span>
-                <span data-i18n="heroOrderBtn">Order Fresh Basket Now →</span>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" onclick="appSwitchTab('order')" class="py-3 px-6 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-sm sm:text-base shadow border border-violet-300">
+                🛒 <span id="t-heroOrderBtn">Order Fresh Basket Now →</span>
               </button>
-              <button
-                type="button"
-                onclick="addDailyComboToCart()"
-                class="py-3 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm transition border border-white/20"
-              >
-                + <span data-i18n="addComboQuick">Add Daily Combo (₹165)</span>
+              <button type="button" onclick="appAddCombo()" class="py-3 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/20">
+                + <span id="t-heroComboBtn">Add Daily Combo (₹165)</span>
               </button>
             </div>
           </div>
 
-          <!-- Fresh Vegetables Together Visual -->
           <div class="lg:col-span-5">
-            <div class="rounded-2xl bg-gradient-to-b from-sky-100 to-slate-100 text-slate-900 p-4 border border-sky-200 shadow-inner">
+            <div class="rounded-2xl bg-sky-50 text-slate-900 p-4 border border-sky-200">
               <div class="flex items-center justify-between mb-2">
-                <span data-i18n="freshGroupLabel" class="text-xs font-bold text-sky-900 uppercase tracking-wide">
-                  🧺 Today's Fresh Harvest Group
-                </span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
-                  ★ 4.9 Top Rated
-                </span>
+                <span id="t-groupLabel" class="text-xs font-bold text-sky-900">🧺 Today's Fresh Harvest Group</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">★ 4.9 Top Rated</span>
               </div>
-              <svg viewBox="0 0 360 175" class="w-full h-36 sm:h-40 rounded-xl bg-white border border-slate-200 p-2" role="img" aria-label="Fresh Vegetables Basket">
-                <defs>
-                  <linearGradient id="basketGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#d97706"/>
-                    <stop offset="100%" stop-color="#92400e"/>
-                  </linearGradient>
-                </defs>
-                <rect x="0" y="0" width="360" height="175" rx="12" fill="#f0f9ff"/>
-                <circle cx="95" cy="72" r="28" fill="#16a34a"/>
-                <circle cx="130" cy="64" r="32" fill="#22c55e"/>
-                <circle cx="235" cy="68" r="30" fill="#15803d"/>
-                <circle cx="265" cy="78" r="24" fill="#4ade80"/>
-                <circle cx="180" cy="66" r="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-                <circle cx="115" cy="95" r="20" fill="#dc2626"/>
-                <circle cx="148" cy="98" r="18" fill="#ef4444"/>
-                <ellipse cx="188" cy="98" rx="22" ry="15" fill="#d97706"/>
-                <ellipse cx="222" cy="96" rx="20" ry="14" fill="#b45309"/>
-                <circle cx="256" cy="96" r="17" fill="#a855f7"/>
-                <path d="M58 102 L302 102 L278 156 L82 156 Z" fill="url(#basketGrad)"/>
-                <text x="180" y="135" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="bold">FREVEGE • FRESH BASKET</text>
+              <svg viewBox="0 0 360 165" class="w-full h-36 rounded-xl bg-white border border-slate-200 p-2" role="img" aria-label="Fresh Vegetables Basket">
+                <rect x="0" y="0" width="360" height="165" rx="12" fill="#f0f9ff"/>
+                <circle cx="95" cy="68" r="26" fill="#16a34a"/>
+                <circle cx="130" cy="60" r="30" fill="#22c55e"/>
+                <circle cx="235" cy="64" r="28" fill="#15803d"/>
+                <circle cx="265" cy="74" r="22" fill="#4ade80"/>
+                <circle cx="180" cy="62" r="26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <circle cx="115" cy="90" r="18" fill="#dc2626"/>
+                <circle cx="148" cy="92" r="16" fill="#ef4444"/>
+                <ellipse cx="188" cy="92" rx="20" ry="14" fill="#d97706"/>
+                <ellipse cx="222" cy="90" rx="18" ry="13" fill="#b45309"/>
+                <circle cx="256" cy="90" r="16" fill="#a855f7"/>
+                <path d="M58 96 L302 96 L278 148 L82 148 Z" fill="#b45309"/>
+                <text x="180" y="128" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="bold">FREVEGE • FRESH BASKET</text>
               </svg>
               <div class="mt-2.5 flex items-center justify-between text-xs">
                 <span class="font-bold text-slate-800">🧅 🍅 🥔 🥦 🌶️ 🧄 🌿</span>
-                <button
-                  type="button"
-                  onclick="switchTab('order')"
-[07-12-2026 09:40] Manish Sarma: class="px-3 py-1.5 rounded-lg bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold transition"
-                >
-                  <span data-i18n="quickOrderSmall">Order Now</span>
+                <button type="button" onclick="appSwitchTab('order')" class="px-3 py-1.5 rounded-lg bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold">
+                  <span id="t-smallOrder">Order Now</span>
                 </button>
               </div>
             </div>
@@ -228,1676 +162,834 @@
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span data-i18n="topRatedTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
-              ⭐ TOP RATED BY FAMILIES
-            </span>
-            <h3 data-i18n="topRatedHeading" class="font-bold text-base sm:text-lg text-slate-900 mt-1">
-              Most Ordered & Top Rated Today
-            </h3>
+            <span id="t-topTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">⭐ TOP RATED</span>
+            <h3 id="t-topTitle" class="font-bold text-base sm:text-lg text-slate-900 mt-1">Most Ordered & Top Rated Today</h3>
           </div>
-          <span id="free-delivery-progress-pill" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200">
-            Add ₹250 for FREE Delivery
+          <span id="delivery-status-badge" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200">
+            🚚 Add ₹250 for FREE Delivery
           </span>
         </div>
-
-        <div id="top-rated-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="top-rated-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
 
-      <!-- Daily Combo Basket -->
-      <div class="rounded-2xl bg-white p-4 sm:p-5 shadow-sm border border-sky-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Daily Combo Box -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-bold">
-            <span data-i18n="comboBadge">⭐ Daily Kitchen Essential • Combo Pack</span>
-          </div>
-          <h3 data-i18n="comboTitle" class="text-lg sm:text-xl font-bold text-slate-900">
-            Daily Family Vegetable Combo Basket
-          </h3>
-          <p data-i18n="comboDesc" class="text-xs sm:text-sm text-slate-600">
-            Includes: <strong class="font-bold text-slate-900">Onion (1 kg) + Potato (2 kg) + Tomato (500 g) + Green Chilli (100 g) + Ginger (100 g) + Garlic (100 g) + Coriander (1 bunch)</strong>.
+          <span id="t-comboTag" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">⭐ Daily Kitchen Combo</span>
+          <h3 id="t-comboTitle" class="text-lg sm:text-xl font-bold text-slate-900">Daily Family Vegetable Combo Basket</h3>
+          <p id="t-comboDesc" class="text-xs sm:text-sm text-slate-600">
+            Onion (1 kg) + Potato (2 kg) + Tomato (500 g) + Green Chilli (100 g) + Ginger (100 g) + Garlic (100 g) + Coriander (1 bunch).
           </p>
         </div>
-
-        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 lg:w-80 shrink-0">
-          <div class="flex items-baseline justify-between">
-            <span class="text-xs font-bold uppercase text-slate-500">Combo Price</span>
-            <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Save ₹35</span>
-          </div>
-          <div class="mt-1 flex items-baseline gap-2">
-            <span id="combo-card-price" class="text-2xl font-bold text-slate-900">₹165</span>
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 lg:w-72 shrink-0">
+          <div class="flex items-baseline gap-2">
+            <span id="combo-price-text" class="text-2xl font-bold text-slate-900">₹165</span>
             <span class="text-sm line-through text-slate-400">₹200</span>
-            <span class="text-xs text-slate-500">/ basket</span>
           </div>
-          <p id="combo-in-cart-text" class="text-xs text-sky-800 font-bold mt-1 min-h-[16px]"></p>
-          <div class="mt-2.5 flex items-center gap-2">
-            <button
-              type="button"
-              onclick="addDailyComboToCart()"
-              class="flex-1 py-2.5 px-3 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-xs sm:text-sm transition border border-violet-300"
-            >
-              + <span data-i18n="addComboBtn">Add Combo</span>
+          <p id="combo-added-note" class="text-xs font-bold text-sky-800 mt-1 min-h-[16px]"></p>
+          <div class="mt-2.5 flex gap-2">
+            <button type="button" onclick="appAddCombo()" class="flex-1 py-2 px-3 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-xs sm:text-sm border border-violet-300">
+              + <span id="t-addCombo">Add Combo</span>
             </button>
-            <button
-              type="button"
-              onclick="switchTab('order')"
-              class="py-2.5 px-3 rounded-xl bg-sky-800 hover:bg-sky-900 text-white font-bold text-xs sm:text-sm transition"
-            >
-              <span data-i18n="orderBtn">Order →</span>
+            <button type="button" onclick="appSwitchTab('order')" class="py-2 px-3 rounded-xl bg-sky-800 hover:bg-sky-900 text-white font-bold text-xs sm:text-sm">
+              <span id="t-goOrder">Order →</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Filter & Search Bar -->
+      <!-- Search & Filter -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-[07-12-2026 09:40] Manish Sarma: <div>
-          <h3 data-i18n="allVegHeading" class="font-bold text-base sm:text-lg text-slate-900">
-            All 14 Fresh Vegetables (Select Quantity)
-          </h3>
-          <p data-i18n="allVegSub" class="text-xs text-slate-500">
-            Use + / − buttons or enter weight directly. Every item shows its Farmer ID.
-          </p>
+        <div>
+          <h3 id="t-allVegTitle" class="font-bold text-base sm:text-lg text-slate-900">All 14 Fresh Vegetables</h3>
+          <p id="t-allVegSub" class="text-xs text-slate-500">Click + or − to choose quantity. Every vegetable has a Farmer ID.</p>
         </div>
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-          <input
-            id="veg-search-input"
-            type="text"
-            oninput="renderVegetableGrid()"
-            placeholder="Search Veg / KISAN-01..."
-            class="w-full sm:w-52 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
-          />
-          <select
-            id="veg-farmer-filter"
-            onchange="renderVegetableGrid()"
-            class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
-          >
+        <div class="flex flex-wrap gap-2">
+          <input id="search-input" type="text" oninput="renderHome()" placeholder="Search Veg / KISAN-01..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+          <select id="farmer-filter" onchange="renderHome()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
             <option value="ALL">All Farmer IDs</option>
           </select>
         </div>
       </div>
 
       <!-- 14 Vegetables Grid -->
-      <div id="vegetable-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-
+      <div id="veg-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 2: KISHAN / FARMER ID DIRECTORY                                   -->
-    <!-- ===================================================================== -->
-    <section id="section-kishan" class="hidden space-y-6">
+    <!-- TAB 2: FARMER ID -->
+    <section id="page-kishan" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">
-              Kishan Flow • Final Farmer ID
-            </span>
-            <h2 id="kishan-form-title" class="text-lg font-bold text-slate-900 mt-1.5">
-              Create / Update Farmer ID (Final ID)
-            </h2>
-          </div>
-
-          <form id="kishan-form" onsubmit="handleKishanFormSubmit(event)" class="space-y-3.5">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">Create / Update Farmer ID</h2>
+          <form onsubmit="appSaveFarmer(event)" class="space-y-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Select Farmer ID</label>
-              <select id="kishan-edit-select" onchange="onKishanSelectChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50">
-                <option value="NEW">+ Add New Farmer (Auto Final ID)</option>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Select Mode</label>
+              <select id="kishan-mode" onchange="onKishanModeChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50">
+                <option value="NEW">+ Add New Farmer</option>
               </select>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="kishan-name" class="block text-xs font-bold text-slate-700 mb-1">Farmer Name *</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Farmer Name *</label>
                 <input id="kishan-name" type="text" required placeholder="e.g. Ramen Das" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
               <div>
-                <label for="kishan-phone" class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
-                <input id="kishan-phone" type="tel" required placeholder="e.g. 98540-XXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">Phone *</label>
+                <input id="kishan-phone" type="text" required placeholder="98540-XXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="kishan-village" class="block text-xs font-bold text-slate-700 mb-1">Village / Area *</label>
-                <input id="kishan-village" type="text" required placeholder="e.g. Barnagar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">Village *</label>
+                <input id="kishan-village" type="text" required placeholder="Barnagar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
               </div>
               <div>
-                <label for="kishan-harvest" class="block text-xs font-bold text-slate-700 mb-1">Harvest Time</label>
-[07-12-2026 09:40] Manish Sarma: <input id="kishan-harvest" type="text" placeholder="5:00 – 6:00 AM" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">Final Farmer ID *</label>
+                <input id="kishan-id" type="text" required placeholder="KISAN-04" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold uppercase" />
               </div>
             </div>
-            <div>
-              <label for="kishan-id-code" class="block text-xs font-bold text-slate-700 mb-1">Final Farmer ID (Changable)</label>
-              <input id="kishan-id-code" type="text" required placeholder="KISAN-04" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold uppercase" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Available Vegetables</label>
-              <div id="kishan-veg-checkboxes" class="grid grid-cols-2 gap-1.5 max-h-44 overflow-y-auto p-2.5 rounded-xl border border-slate-200 bg-slate-50"></div>
-            </div>
-            <div class="flex items-center gap-2 pt-1">
-              <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-sm transition border border-violet-300">
-                💾 Save / Update Final ID
-              </button>
-              <button type="button" onclick="resetKishanForm()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-                Reset
-              </button>
-            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-sm border border-violet-300">
+              💾 Save Farmer ID
+            </button>
           </form>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <h2 class="text-lg font-bold text-slate-900">Verified Farmer ID Directory</h2>
-            <span id="kishan-total-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-900">0 Farmers</span>
-          </div>
-          <div id="kishan-cards-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 mb-4">Verified Farmer IDs</h2>
+          <div id="kishan-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 3: PUBLIC / CUSTOMER ORDER & PAYMENT                              -->
-    <!-- ===================================================================== -->
-    <section id="section-order" class="hidden space-y-6">
+    <!-- TAB 3: ORDER & PAYMENT -->
+    <section id="page-order" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-5">
-          <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">
-                Public / Customer Order • Easy Checkout
-              </span>
-              <h2 data-i18n="orderFormHeading" class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">
-                Customer Details & Payment Method
-              </h2>
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">Customer Details & Payment</h2>
+          <form onsubmit="appPlaceOrder(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Customer Name *</label>
+                <input id="ord-name" type="text" required placeholder="e.g. Binita Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
+                <input id="ord-phone" type="text" required placeholder="94350-XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
             </div>
-            <button type="button" onclick="switchTab('home')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-950 border border-violet-300">
-              + Add More Veg
-            </button>
-          </div>
 
-          <form id="customer-order-form" onsubmit="handleOrderSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="cust-name" class="block text-xs font-bold text-slate-700 mb-1">Customer Name *</label>
-                <input id="cust-name" type="text" required placeholder="e.g. Binita Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">Village / Colony *</label>
+                <input id="ord-village" type="text" required placeholder="Ward / Colony 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
               </div>
               <div>
-                <label for="cust-phone" class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
-                <input id="cust-phone" type="tel" required placeholder="e.g. 94350-XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-              </div>
-            </div>
-[07-12-2026 09:40] Manish Sarma: <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label for="cust-village" class="block text-xs font-bold text-slate-700 mb-1">Village / Colony / Ward *</label>
-                <input id="cust-village" list="colony-suggestions" type="text" required placeholder="Select or type colony/village" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-                <datalist id="colony-suggestions">
-                  <option value="Ward / Colony 1 (Main Road)">
-                  <option value="Ward / Colony 2 (Near School)">
-                  <option value="Barnagar / Town Center">
-                </datalist>
-              </div>
-              <div>
-                <label for="cust-slot" class="block text-xs font-bold text-slate-700 mb-1">Morning Delivery Slot</label>
-                <select id="cust-slot" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Slot</label>
+                <select id="ord-slot" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
                   <option value="7:00 AM – 8:00 AM">7:00 AM – 8:00 AM</option>
                   <option value="8:00 AM – 9:30 AM">8:00 AM – 9:30 AM</option>
-                  <option value="9:30 AM – 10:30 AM">9:30 AM – 10:30 AM</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label for="cust-more" class="block text-xs font-bold text-slate-700 mb-1">Full Address / Landmark / Update Note</label>
-              <textarea id="cust-more" rows="2" placeholder="House landmark or phone/address update note..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Address / Note</label>
+              <input id="ord-note" type="text" placeholder="House / Landmark / Update note" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <span class="block text-xs font-bold text-slate-900">Order Confirmation Mode</span>
-                <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer font-medium">
-                  <input type="radio" name="confirmMethod" value="WhatsApp" checked class="accent-violet-600" />
-                  <span>WhatsApp Message / Pin</span>
-                </label>
-                <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 cursor-pointer font-medium">
-                  <input type="radio" name="confirmMethod" value="Phone Call" class="accent-violet-600" />
-                  <span>Confirm on Phone Call</span>
-                </label>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
-                <span class="block text-xs font-bold text-slate-900">Payment Option (COD / Online)</span>
-                <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-800 cursor-pointer font-bold">
-                  <input type="radio" name="payMethod" value="Cash on Delivery (COD)" checked onchange="toggleOnlinePaymentBox()" class="accent-violet-600" />
-                  <span>💵 Cash on Delivery (COD)</span>
-                </label>
-                <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-800 cursor-pointer font-bold">
-                  <input type="radio" name="payMethod" value="Online Payment (UPI / QR)" onchange="toggleOnlinePaymentBox()" class="accent-violet-600" />
-                  <span>📲 Online Payment (UPI / QR)</span>
-                </label>
-              </div>
+            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+              <span class="block text-xs font-bold text-slate-900">Payment Method</span>
+              <label class="flex items-center gap-2 text-sm font-bold cursor-pointer">
+                <input type="radio" name="payMode" value="Cash on Delivery (COD)" checked class="accent-violet-600" />
+                <span>💵 Cash on Delivery (COD)</span>
+              </label>
+              <label class="flex items-center gap-2 text-sm font-bold cursor-pointer">
+                <input type="radio" name="payMode" value="Online Payment (UPI / QR)" class="accent-violet-600" />
+                <span>📲 Online Payment (UPI / QR — frevege@upi)</span>
+              </label>
             </div>
 
-            <div id="online-payment-box" class="hidden p-3.5 rounded-xl bg-violet-50 border border-violet-200 text-xs space-y-2">
-              <p class="font-bold text-violet-950">📲 Online UPI Payment Details</p>
-              <p class="text-slate-700">UPI ID: <strong class="font-mono font-bold text-slate-900">frevege@upi</strong></p>
-              <input id="cust-upi-ref" type="text" placeholder="Optional: UPI Ref / UTR No." class="w-full px-3 py-2 rounded-lg border border-violet-300 bg-white text-xs" />
-            </div>
-[07-12-2026 09:40] Manish Sarma: <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-              <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-violet-200 hover:bg-violet-300 active:scale-[0.99] text-violet-950 font-bold text-sm transition shadow-sm border border-violet-300">
-                ✅ Confirm Order & Generate Slip
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-sm border border-violet-300">
+                ✅ Confirm Order & Open Slip
               </button>
-              <button type="button" onclick="shareOrderOnWhatsApp()" class="py-3 px-4 rounded-xl bg-sky-800 hover:bg-sky-900 active:scale-[0.99] text-white font-bold text-sm transition flex items-center justify-center gap-1.5">
-                <span>💬 Share on WhatsApp</span>
+              <button type="button" onclick="appShareWhatsApp()" class="py-3 px-4 rounded-xl bg-sky-800 hover:bg-sky-900 text-white font-bold text-sm">
+                💬 WhatsApp Order
               </button>
             </div>
           </form>
         </div>
 
-        <div class="lg:col-span-5 space-y-5">
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-              <h3 class="font-bold text-base text-slate-900">Selected Vegetables</h3>
-              <button type="button" onclick="clearCart()" class="text-xs font-bold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50">
-                Clear Basket
-              </button>
-            </div>
-            <div id="basket-delivery-banner" class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-950">
-              🚚 Orders above ₹250 get FREE Delivery!
-            </div>
-            <div id="cart-items-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
-            <div class="border-t border-slate-200 pt-3 space-y-1.5 text-sm">
-              <div class="flex justify-between text-slate-600">
-                <span>Vegetables Subtotal</span>
-                <span id="cart-subtotal" class="font-bold text-slate-900">₹0</span>
-              </div>
-              <div class="flex justify-between text-slate-600">
-                <span>Delivery Charge (&gt;₹250 FREE)</span>
-                <span id="cart-delivery" class="font-bold text-emerald-700">₹20</span>
-              </div>
-              <div class="flex justify-between text-base font-bold text-slate-900 pt-1.5 border-t border-dashed border-slate-200">
-                <span>Grand Total</span>
-                <span id="cart-grand-total" class="text-sky-900">₹0</span>
-              </div>
-            </div>
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-base text-slate-900">Basket Summary</h3>
+            <button type="button" onclick="appClearCart()" class="text-xs font-bold text-rose-600 hover:underline">Clear</button>
           </div>
-
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
-            <h3 class="font-bold text-base text-slate-900">Saved Customers / Update Phone-Address</h3>
-            <div id="saved-customers-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+          <div id="ord-delivery-note" class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-950"></div>
+          <div id="ord-items-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+          <div class="border-t border-slate-200 pt-3 space-y-1 text-sm">
+            <div class="flex justify-between"><span>Subtotal</span><span id="ord-subtotal" class="font-bold">₹0</span></div>
+            <div class="flex justify-between"><span>Delivery (&gt;₹250 FREE)</span><span id="ord-delivery" class="font-bold text-emerald-700">₹20</span></div>
+            <div class="flex justify-between text-base font-bold pt-1 border-t"><span>Total</span><span id="ord-grand" class="text-sky-900">₹0</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 4: PRINTABLE PACKING SLIP                                         -->
-    <!-- ===================================================================== -->
-    <section id="section-slip" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
-        <div>
-          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">
-            Packing Hub • Digital Scale + Printer + Bio Bag
-          </span>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-            Packing Slip Preview & Print
-          </h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="slip-order-select" onchange="renderPackingSlip()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50"></select>
-          <button type="button" onclick="window.print()" class="py-2.5 px-4 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-sm transition flex items-center gap-1.5 shadow-sm border border-violet-300">
-            <span>🖨️ Print Slip</span>
+    <!-- TAB 4: PACKING SLIP -->
+    <section id="page-slip" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+        <h2 class="text-lg font-bold text-slate-900">Packing Slip</h2>
+        <div class="flex items-center gap-2">
+          <select id="slip-select" onchange="renderSlip()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50"></select>
+          <button type="button" onclick="window.print()" class="py-2.5 px-4 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-sm border border-violet-300">
+            🖨️ Print
           </button>
         </div>
       </div>
-[07-12-2026 09:40] Manish Sarma: <div id="printable-slip-area" class="max-w-2xl mx-auto bg-white rounded-2xl p-5 sm:p-7 border-2 border-dashed border-slate-300 shadow-sm space-y-4">
-        <div class="flex items-start justify-between border-b border-slate-200 pb-3">
+
+      <div id="printable-slip-area" class="max-w-2xl mx-auto bg-white rounded-2xl p-6 border-2 border-dashed border-slate-300 space-y-4">
+        <div class="flex items-start justify-between border-b pb-3">
           <div>
-            <span class="text-xl font-bold text-sky-900">❄️ Frevege</span>
-            <p class="text-xs text-slate-500">Farm to Home • Fresh Vegetable Packing Slip</p>
+            <div class="text-xl font-bold text-sky-900">❄️ Frevege</div>
+            <div class="text-xs text-slate-500">Fresh Vegetable Packing Slip</div>
           </div>
           <div class="text-right">
-            <span id="slip-order-id" class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">#ORD-101</span>
-            <p id="slip-date" class="text-xs text-slate-500 mt-1"></p>
+            <span id="slip-id" class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-slate-100">#ORD-101</span>
+            <div id="slip-time" class="text-xs text-slate-500 mt-1"></div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl text-xs sm:text-sm">
           <div>
             <span class="text-slate-500 block text-xs">Customer:</span>
-            <strong id="slip-cust-name" class="text-slate-900">—</strong>
-            <span id="slip-cust-phone" class="block text-slate-700 font-mono text-xs mt-0.5"></span>
+            <strong id="slip-cname">—</strong>
+            <div id="slip-cphone" class="font-mono text-xs text-slate-700"></div>
           </div>
           <div>
-            <span class="text-slate-500 block text-xs">Village / Colony & Address:</span>
-            <strong id="slip-cust-village" class="text-slate-900">—</strong>
-            <span id="slip-cust-more" class="block text-slate-600 text-xs mt-0.5"></span>
-          </div>
-          <div>
-            <span class="text-slate-500 block text-xs">Slot & Confirm:</span>
-            <span id="slip-cust-confirm" class="font-bold text-slate-800"></span>
-          </div>
-          <div>
-            <span class="text-slate-500 block text-xs">Payment Mode:</span>
-            <span id="slip-cust-pay" class="font-bold text-sky-900"></span>
+            <span class="text-slate-500 block text-xs">Address & Payment:</span>
+            <strong id="slip-cvillage">—</strong>
+            <div id="slip-cpay" class="text-xs font-bold text-sky-900 mt-0.5"></div>
           </div>
         </div>
 
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Vegetables & Farmer IDs</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 text-slate-500">
-                  <th class="py-2 pr-2">Vegetable</th>
-                  <th class="py-2 px-2">Farmer ID</th>
-                  <th class="py-2 px-2">Qty</th>
-                  <th class="py-2 pl-2 text-right">Amount</th>
-                </tr>
-              </thead>
-              <tbody id="slip-items-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b text-slate-500">
+              <th class="py-2">Vegetable</th>
+              <th class="py-2">Farmer ID</th>
+              <th class="py-2">Qty</th>
+              <th class="py-2 text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="slip-tbody" class="divide-y"></tbody>
+        </table>
 
-        <div class="border-t border-slate-200 pt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="text-xs text-slate-600 space-y-1">
-            <p class="font-bold text-slate-800">Packing Checklist:</p>
-            <p>☐ 1. Digital Scale Verified &nbsp; ☐ 2. Bio Veg Bag Packed</p>
-            <p>☐ 3. Farmer ID Slip Attached &nbsp; ☐ 4. Bag Sealed / Closed</p>
-          </div>
-          <div class="text-right space-y-0.5 text-sm">
-            <div class="text-xs text-slate-500">
-              Subtotal: <span id="slip-subtotal">₹0</span> + Delivery: <span id="slip-delivery">₹20</span>
-            </div>
-            <div class="text-lg font-bold text-slate-900">
-              Grand Total: <span id="slip-total" class="text-sky-900">₹0</span>
-            </div>
+        <div class="border-t pt-3 flex justify-between items-end text-sm">
+          <div class="text-xs text-slate-600">☐ Scale Checked &nbsp; ☐ Bio Bag &nbsp; ☐ Sealed</div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Subtotal: <span id="slip-sub">₹0</span> + Delivery: <span id="slip-del">₹20</span></div>
+            <div class="text-lg font-bold text-sky-900">Total: <span id="slip-tot">₹0</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 5: DAILY RATE & OUT OF STOCK MANAGER                              -->
-    <!-- ===================================================================== -->
-    <section id="section-rates" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
-[07-12-2026 09:40] Manish Sarma: <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+    <!-- TAB 5: DAILY RATES -->
+    <section id="page-rates" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-950">
-              Daily Control • Rate & Out of Stock
-            </span>
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
-              Daily Rate, Out-of-Stock & Delivery Settings
-            </h2>
+            <h2 class="text-lg font-bold text-slate-900">Daily Rate & Out-of-Stock Manager</h2>
+            <p class="text-xs text-slate-500">Update today's rates (₹), Combo price, or mark Out of Stock.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="saveAllDailyRates()" class="py-2.5 px-4 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-xs sm:text-sm transition shadow-sm border border-violet-300">
-              💾 Save All Rates & Stock
-            </button>
-            <button type="button" onclick="resetDefaultRates()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
-              Reset Defaults
-            </button>
+          <button type="button" onclick="appSaveRates()" class="py-2.5 px-4 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-sm border border-violet-300">
+            💾 Save All Rates
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border">
+          <div>
+            <label class="block text-xs font-bold mb-1">Daily Combo Price (₹)</label>
+            <input id="rate-combo-price" type="number" min="1" class="w-full px-3 py-1.5 rounded-lg border bg-white font-bold text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Free Delivery Above (₹)</label>
+            <input id="rate-free-limit" type="number" min="0" class="w-full px-3 py-1.5 rounded-lg border bg-white font-bold text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Delivery Charge Below Limit (₹)</label>
+            <input id="rate-del-fee" type="number" min="0" class="w-full px-3 py-1.5 rounded-lg border bg-white font-bold text-sm" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-          <div>
-            <label for="admin-combo-price" class="block text-xs font-bold text-slate-700 mb-1">Daily Combo Price (₹)</label>
-            <input id="admin-combo-price" type="number" min="1" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm text-slate-900" />
-          </div>
-          <div>
-            <label for="admin-free-limit" class="block text-xs font-bold text-slate-700 mb-1">Free Delivery Above (₹)</label>
-            <input id="admin-free-limit" type="number" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm text-slate-900" />
-          </div>
-          <div>
-            <label for="admin-delivery-fee" class="block text-xs font-bold text-slate-700 mb-1">Delivery Fee Below Limit (₹)</label>
-            <input id="admin-delivery-fee" type="number" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm text-slate-900" />
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
-        <h3 class="font-bold text-base text-slate-900">Vegetable Rates, Top Rated & Stock Status</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="border-b border-slate-200 text-slate-600 bg-slate-50">
-                <th class="py-2.5 px-2">Vegetable</th>
-                <th class="py-2.5 px-2">Farmer ID</th>
-                <th class="py-2.5 px-2">Unit</th>
-                <th class="py-2.5 px-2">Rate (₹)</th>
-                <th class="py-2.5 px-2">Top Rated</th>
-                <th class="py-2.5 px-2">In Stock</th>
+              <tr class="border-b bg-slate-50 text-slate-600">
+                <th class="py-2 px-2">Vegetable</th>
+                <th class="py-2 px-2">Unit</th>
+                <th class="py-2 px-2">Rate (₹)</th>
+                <th class="py-2 px-2">In Stock</th>
               </tr>
             </thead>
-            <tbody id="daily-rates-tbody" class="divide-y divide-slate-100"></tbody>
+            <tbody id="rates-tbody" class="divide-y"></tbody>
           </table>
         </div>
-
-        <form onsubmit="handleAddNewVegetable(event)" class="pt-4 border-t border-slate-200 space-y-3">
-          <h4 class="font-bold text-sm text-slate-900">+ Add New Seasonal Vegetable</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-            <input id="new-veg-en" type="text" required placeholder="English (e.g. Brinjal)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-            <input id="new-veg-hi" type="text" required placeholder="हिन्दी (बैंगन)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-            <input id="new-veg-as" type="text" required placeholder="অসমীয়া (বেঙেনা)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
-[07-12-2026 09:40] Manish Sarma: <input id="new-veg-price" type="number" min="1" required placeholder="Price ₹" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold" />
-            <select id="new-veg-unit" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
-              <option value="0.5|kg">Per 0.5 kg</option>
-              <option value="1|kg">Per 1 kg</option>
-              <option value="100|g">Per 100 g</option>
-              <option value="1|pc">Per 1 pc</option>
-              <option value="1|bunch">Per 1 bunch</option>
-            </select>
-            <button type="submit" class="py-2 px-3 rounded-xl bg-sky-800 hover:bg-sky-900 text-white font-bold text-xs sm:text-sm transition">
-              + Add to List
-            </button>
-          </div>
-        </form>
       </div>
     </section>
 
   </main>
 
-  <!-- Mobile Sticky Bottom Bar -->
-  <div id="mobile-sticky-bar" class="hidden sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-4 py-3 shadow-lg no-print">
-    <div class="flex items-center justify-between gap-3">
-      <div>
-        <div id="sticky-count-text" class="text-xs text-slate-600 font-bold">0 items</div>
-        <div id="sticky-total-text" class="text-sm font-bold text-sky-900">₹0</div>
-      </div>
-      <button
-        type="button"
-        onclick="switchTab('order')"
-        class="px-5 py-2.5 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-sm shadow-sm border border-violet-300"
-      >
-        <span data-i18n="stickyOrderBtn">Order Now →</span>
-      </button>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = 'frevege_github_app_v1';
-    let FREE_DELIVERY_THRESHOLD = 250;
-    let STANDARD_DELIVERY_FEE = 20;
+    const DB_KEY = 'frevege_clickable_v1';
 
-    const TRANSLATIONS = {
+    const I18N = {
       en: {
         appName: 'Frevege',
         pilotBadge: 'Winter Fresh • 2–3 Colony Pilot',
-        appTagline: 'Morning Harvest • Direct Home Delivery • Farmer ID',
-        basketLabel: 'Basket',
-        tabHome: 'Home (Fresh Veg)',
-        tabKishan: 'Farmer ID (Kishan)',
-        tabOrder: 'Order & Public ID',
+        tagline: 'Morning Harvest • Direct Home Delivery • Farmer ID',
+        basket: 'Basket',
+        tabHome: 'Home',
+        tabKishan: 'Farmer ID',
+        tabOrder: 'Order',
         tabSlip: 'Packing Slip',
-        tabRates: 'Daily Rates (Edit)',
-        winterBadge: '❄️ Winter Morning Harvest • 100% Farm Fresh',
-        freeDeliveryHeroBadge: '🚚 FREE Delivery above ₹250!',
+        tabRates: 'Daily Rates',
+        winterTag: '❄️ Winter Morning Harvest • Farm Fresh',
+        freeTag: '🚚 FREE Delivery above ₹250!',
         heroTitle: 'Fresh Farm Vegetables Directly From Local Farmers',
-        heroSubtitle: 'Every vegetable carries its verified Farmer ID. Order above ₹250 for FREE Home Delivery (₹20 delivery charge below ₹250). Pay via Cash on Delivery or Online UPI.',
+        heroDesc: 'Every vegetable carries its verified Farmer ID. Order above ₹250 for FREE Home Delivery (₹20 delivery charge below ₹250). Pay via Cash on Delivery or Online UPI.',
         heroOrderBtn: 'Order Fresh Basket Now →',
-        addComboQuick: 'Add Daily Combo (₹165)',
-        freshGroupLabel: "🧺 Today's Fresh Harvest Group",
-        quickOrderSmall: 'Order Now',
-        topRatedTag: '⭐ TOP RATED BY FAMILIES',
-        topRatedHeading: 'Most Ordered & Top Rated Today',
-        comboBadge: '⭐ Daily Kitchen Essential • Combo Pack',
+        heroComboBtn: 'Add Daily Combo (₹165)',
+        groupLabel: "🧺 Today's Fresh Harvest Group",
+        smallOrder: 'Order Now',
+        topTag: '⭐ TOP RATED',
+        topTitle: 'Most Ordered & Top Rated Today',
+        comboTag: '⭐ Daily Kitchen Combo',
         comboTitle: 'Daily Family Vegetable Combo Basket',
-        comboDesc: 'Includes: Onion (1 kg) + Potato (2 kg) + Tomato (500 g) + Green Chilli (100 g) + Ginger (100 g) + Garlic (100 g) + Coriander (1 bunch).',
-        addComboBtn: 'Add Combo',
-        orderBtn: 'Order →',
-        allVegHeading: 'All 14 Fresh Vegetables (Select Quantity)',
-        allVegSub: 'Use + / − buttons or enter weight directly. Every item shows its Farmer ID.',
-        orderFormHeading: 'Customer Details & Payment Method',
-        stickyOrderBtn: 'Order Now →'
+        comboDesc: 'Onion (1 kg) + Potato (2 kg) + Tomato (500 g) + Green Chilli (100 g) + Ginger (100 g) + Garlic (100 g) + Coriander (1 bunch).',
+        addCombo: 'Add Combo',
+        goOrder: 'Order →',
+        allVegTitle: 'All 14 Fresh Vegetables',
+        allVegSub: 'Click + or − to choose quantity. Every vegetable has a Farmer ID.'
       },
       hi: {
         appName: 'फ्रीवेज (Frevege)',
         pilotBadge: 'विंटर फ्रेश • 2–3 कॉलोनी पायलट',
-        appTagline: 'सुबह ताज़ी कटाई • सीधा घर डिलीवरी • Farmer ID',
-        basketLabel: 'बास्केट',
-        tabHome: 'होम (ताज़ी सब्जी)',
-        tabKishan: 'किसान ID (Kishan)',
-        tabOrder: 'ऑर्डर & पब्लिक ID',
-[07-12-2026 09:40] Manish Sarma: tabSlip: 'पैकिंग पर्ची',
-        tabRates: 'डेली रेट बदलें',
-        winterBadge: '❄️ विंटर मॉर्निंग हार्वेस्ट • 100% खेत से ताज़ा',
-        freeDeliveryHeroBadge: '🚚 ₹250 से ऊपर FREE डिलीवरी!',
+        tagline: 'सुबह ताज़ी कटाई • सीधा घर डिलीवरी • Farmer ID',
+        basket: 'बास्केट',
+        tabHome: 'होम',
+        tabKishan: 'किसान ID',
+        tabOrder: 'ऑर्डर',
+        tabSlip: 'पैकिंग पर्ची',
+        tabRates: 'डेली रेट',
+        winterTag: '❄️ विंटर मॉर्निंग हार्वेस्ट • खेत से ताज़ा',
+        freeTag: '🚚 ₹250 से ऊपर FREE डिलीवरी!',
         heroTitle: 'लोकल किसानों के खेत से सीधा आपके घर ताज़ी सब्जियां',
-        heroSubtitle: 'हर सब्जी के साथ प्रमाणित Farmer ID जुड़ी है। ₹250 से ज़्यादा की खरीदारी पर FREE डिलीवरी (₹250 से कम पर ₹20 डिलीवरी चार्ज)। Cash on Delivery या Online UPI से भुगतान करें।',
+        heroDesc: 'हर सब्जी के साथ Farmer ID जुड़ी है। ₹250 से ज़्यादा पर FREE डिलीवरी (₹250 से कम पर ₹20 डिलीवरी चार्ज)। Cash on Delivery या Online UPI से भुगतान करें।',
         heroOrderBtn: 'अभी ताज़ी सब्जी ऑर्डर करें →',
-        addComboQuick: 'डेली कॉम्बो जोड़ें (₹165)',
-        freshGroupLabel: '🧺 आज की ताज़ी सब्जियों का समूह',
-        quickOrderSmall: 'ऑर्डर करें',
-        topRatedTag: '⭐ ग्राहकों की पहली पसंद (TOP RATED)',
-        topRatedHeading: 'आज की टॉप रेटेड सब्जियां',
-        comboBadge: '⭐ रोज़ की रसोई के लिए • कॉम्बो पैक',
+        heroComboBtn: 'डेली कॉम्बो जोड़ें (₹165)',
+        groupLabel: '🧺 आज की ताज़ी सब्जियों का समूह',
+        smallOrder: 'ऑर्डर करें',
+        topTag: '⭐ टॉप रेटेड',
+        topTitle: 'आज की सबसे ज़्यादा पसंद की जाने वाली सब्जियां',
+        comboTag: '⭐ रोज़ की रसोई कॉम्बो',
         comboTitle: 'रोज़ाना परिवार सब्जी कॉम्बो बास्केट',
-        comboDesc: 'शामिल: प्याज (1 kg) + आलू (2 kg) + टमाटर (500 g) + हरी मिर्च (100 g) + अदरक (100 g) + लहसुन (100 g) + धनिया (1 गड्डी)।',
-        addComboBtn: 'कॉम्बो जोड़ें',
-        orderBtn: 'ऑर्डर →',
-        allVegHeading: 'सभी 14 ताज़ी सब्जियां (मात्रा चुनें)',
-        allVegSub: '+ / − बटन दबाएं या सीधा वजन लिखें। हर सब्जी पर किसान ID दिखती है।',
-        orderFormHeading: 'ग्राहक विवरण और भुगतान का तरीका',
-        stickyOrderBtn: 'ऑर्डर करें →'
+        comboDesc: 'प्याज (1 kg) + आलू (2 kg) + टमाटर (500 g) + हरी मिर्च (100 g) + अदरक (100 g) + लहसुन (100 g) + धनिया (1 गड्डी)।',
+        addCombo: 'कॉम्बो जोड़ें',
+        goOrder: 'ऑर्डर →',
+        allVegTitle: 'सभी 14 ताज़ी सब्जियां',
+        allVegSub: '+ या − दबाकर मात्रा चुनें। हर सब्जी पर किसान ID दिखती है।'
       },
       as: {
         appName: 'ফ্ৰীভেজ (Frevege)',
         pilotBadge: 'শীতকালীন সতেজ • ২–৩ কলনী পাইলট',
-        appTagline: 'ৰাতিপুৱাৰ সতেজ শাক-পাচলি • পোনপটীয়া হোম ডেলিভাৰী • Farmer ID',
-        basketLabel: 'বাস্কেট',
-        tabHome: 'হোম (সতেজ পাচলি)',
-        tabKishan: 'কৃষক ID (Kishan)',
-        tabOrder: 'অৰ্ডাৰ আৰু পাব্লিক ID',
+        tagline: 'ৰাতিপুৱাৰ সতেজ শাক-পাচলি • পোনপটীয়া হোম ডেলিভাৰী • Farmer ID',
+        basket: 'বাস্কেট',
+        tabHome: 'হোম',
+        tabKishan: 'কৃষক ID',
+        tabOrder: 'অৰ্ডাৰ',
         tabSlip: 'পেকিং শ্লিপ',
-        tabRates: 'দৈনিক দাম সলনি',
-        winterBadge: '❄️ শীতকালীন পুৱাৰ সতেজ শাক-পাচলি • পথাৰৰ পৰা পোনপটীয়াকৈ',
-        freeDeliveryHeroBadge: '🚚 ₹২৫০ তকৈ অধিক ক্ৰয়ত FREE ডেলিভাৰী!',
+        tabRates: 'দৈনিক দাম',
+        winterTag: '❄️ শীতকালীন পুৱাৰ সতেজ শাক-পাচলি',
+        freeTag: '🚚 ₹২৫০ তকৈ অধিক ক্ৰয়ত FREE ডেলিভাৰী!',
         heroTitle: 'স্থানীয় কৃষকৰ পথাৰৰ পৰা পোনপটীয়াকৈ আপোনাৰ ঘৰলৈ সতেজ পাচলি',
-        heroSubtitle: 'প্ৰতিটো পাচলিৰ সৈতে প্ৰমাণিত Farmer ID সংযুক্ত আছে। ₹২৫০ তকৈ বেছি কিনিলে FREE ডেলিভাৰী (₹২৫০ তকৈ কম হ’লে ₹২০ ডেলিভাৰী চাৰ্জ)। Cash on Delivery বা Online UPI-ৰে পেমেণ্ট কৰক।',
+        heroDesc: 'প্ৰতিটো পাচলিৰ সৈতে Farmer ID সংযুক্ত আছে। ₹২৫০ তকৈ বেছি কিনিলে FREE ডেলিভাৰী (₹২৫০ তকৈ কম হ’লে ₹২০ ডেলিভাৰী চাৰ্জ)। Cash on Delivery বা Online UPI-ৰে পেমেণ্ট কৰক।',
         heroOrderBtn: 'এতিয়াই সতেজ পাচলি অৰ্ডাৰ কৰক →',
-        addComboQuick: 'ডেইলী কম্বো যোগ কৰক (₹165)',
-        freshGroupLabel: '🧺 আজিৰ সতেজ শাক-পাচলিৰ সমূহ',
-        quickOrderSmall: 'অৰ্ডাৰ কৰক',
-        topRatedTag: '⭐ গ্ৰাহকৰ শীৰ্ষ পছন্দ (TOP RATED)',
-        topRatedHeading: 'আজিৰ টপ ৰেটেড শাক-পাচলি',
-        comboBadge: '⭐ দৈনিক পাকঘৰৰ প্ৰয়োজন • কম্বো পেক',
+        heroComboBtn: 'ডেইলী কম্বো যোগ কৰক (₹165)',
+        groupLabel: '🧺 আজিৰ সতেজ শাক-পাচলিৰ সমূহ',
+        smallOrder: 'অৰ্ডাৰ কৰক',
+        topTag: '⭐ টপ ৰেটেড',
+        topTitle: 'আজিৰ শীৰ্ষ পছন্দৰ শাক-পাচলি',
+        comboTag: '⭐ দৈনিক পাকঘৰ কম্বো',
         comboTitle: 'দৈনিক পৰিয়ালৰ পাচলি কম্বো বাস্কেট',
-        comboDesc: 'অন্তৰ্ভুক্ত: পিঁয়াজ (1 kg) + আলু (2 kg) + বিলাহী (500 g) + কেঁচা জলকীয়া (100 g) + আদা (100 g) + নহৰু (100 g) + ধনীয়া (1 মুঠি)।',
-        addComboBtn: 'কম্বো যোগ কৰক',
-        orderBtn: 'অৰ্ডাৰ →',
-        allVegHeading: 'সকলো ১৪ বিধ সতেজ শাক-পাচলি (পৰিমাণ বাছক)',
-        allVegSub: '+ / − বুটাম টিপক বা পোনপটীয়াকৈ ওজন লিখক। প্ৰতিটো পাচলিত কৃষক ID দেখা যায়।',
-        orderFormHeading: 'গ্ৰাহকৰ বিৱৰণ আৰু পেমেণ্টৰ পদ্ধতি',
-        stickyOrderBtn: 'অৰ্ডাৰ কৰক →'
+        comboDesc: 'পিঁয়াজ (1 kg) + আলু (2 kg) + বিলাহী (500 g) + কেঁচা জলকীয়া (100 g) + আদা (100 g) + নহৰু (100 g) + ধনীয়া (1 মুঠি)।',
+        addCombo: 'কম্বো যোগ কৰক',
+        goOrder: 'অৰ্ডাৰ →',
+        allVegTitle: 'সকলো ১৪ বিধ সতেজ শাক-পাচলি',
+        allVegSub: '+ বা − টিপি পৰিমাণ বাছক। প্ৰতিটো পাচলিত কৃষক ID থাকে।'
       }
     };
 
-    const INITIAL_FARMERS = [
-      { id: 'KISAN-01', name: 'Ramen Das (ৰমেন দাস)', phone: '98540-11201', village: 'Barnagar / Barpeta Belt', harvestTime: '5:00 AM – 6:00 AM', vegIds: ['pyaaz', 'aaloo', 'lahsun', 'adrak'] },
-      { id: 'KISAN-02', name: 'Monirul Islam (মনিৰুল ইছলাম)', phone: '97060-22405', village: 'Sorbhog / Riverbank Farm', harvestTime: '5:15 AM – 6:30 AM', vegIds: ['tamatar', 'hari-mirch', 'bhindi', 'lauki', 'torai'] },
-      { id: 'KISAN-03', name: 'Hendek Boro (হেন্দেক বড়ো)', phone: '91010-33890', village: 'Pathsala Road / Highland Farm', harvestTime: '5:30 AM – 6:45 AM', vegIds: ['dhaniya', 'gobhi', 'matar', 'mula', 'more'] }
-    ];
-[07-12-2026 09:40] Manish Sarma: const INITIAL_VEGETABLES = [
-      { id: 'pyaaz', english: 'Onion (Pyaaz)', hindi: 'प्याज', assamese: 'পিঁয়াজ', rating: 4.9, topRated: true, inStock: true, farmerId: 'KISAN-01', village: 'Barnagar Belt', unitLabel: 'kg', step: 0.5, pricePerStep: 18, emoji: '🧅', note: 'Dry & clean red onion' },
-      { id: 'tamatar', english: 'Tomato (Tamatar)', hindi: 'टमाटर', assamese: 'বিলাহী', rating: 4.9, topRated: true, inStock: true, farmerId: 'KISAN-02', village: 'Sorbhog Farm', unitLabel: 'kg', step: 0.5, pricePerStep: 20, emoji: '🍅', note: 'Fresh winter local tomato' },
-      { id: 'aaloo', english: 'Potato (Aaloo)', hindi: 'आलू', assamese: 'আলু', rating: 4.8, topRated: true, inStock: true, farmerId: 'KISAN-01', village: 'Barnagar Belt', unitLabel: 'kg', step: 1, pricePerStep: 24, emoji: '🥔', note: 'Daily kitchen staple' },
-      { id: 'gobhi', english: 'Cauliflower (Gobhi)', hindi: 'गोभी', assamese: 'ফুলকবি', rating: 4.9, topRated: true, inStock: true, farmerId: 'KISAN-03', village: 'Pathsala Road', unitLabel: 'pc', step: 1, pricePerStep: 30, emoji: '🥦', note: 'Fresh white winter flower' },
-      { id: 'hari-mirch', english: 'Green Chilli (Mirch)', hindi: 'हरी मिर्च', assamese: 'কেঁচা জলকীয়া', rating: 4.7, topRated: false, inStock: true, farmerId: 'KISAN-02', village: 'Sorbhog Farm', unitLabel: 'g', step: 100, pricePerStep: 8, emoji: '🌶️', note: 'Spicy morning harvest' },
-      { id: 'adrak', english: 'Ginger (Adrak)', hindi: 'अदरक', assamese: 'আদা', rating: 4.8, topRated: false, inStock: true, farmerId: 'KISAN-01', village: 'Barnagar Belt', unitLabel: 'g', step: 100, pricePerStep: 12, emoji: '🫚', note: 'Aromatic winter ginger' },
-      { id: 'lahsun', english: 'Garlic (Lahsun)', hindi: 'लहसुन', assamese: 'নহৰু', rating: 4.7, topRated: false, inStock: true, farmerId: 'KISAN-01', village: 'Barnagar Belt', unitLabel: 'g', step: 100, pricePerStep: 16, emoji: '🧄', note: 'Full clove local garlic' },
-      { id: 'dhaniya', english: 'Coriander (Dhaniya)', hindi: 'धनिया', assamese: 'ধনীয়া পাত', rating: 4.8, topRated: false, inStock: true, farmerId: 'KISAN-03', village: 'Pathsala Road', unitLabel: 'bunch', step: 1, pricePerStep: 10, emoji: '🌿', note: 'Fresh fragrant leaves' },
-      { id: 'bhindi', english: 'Ladyfinger (Bhindi)', hindi: 'भिंडी', assamese: 'ভেন্দি', rating: 4.6, topRated: false, inStock: true, farmerId: 'KISAN-02', village: 'Sorbhog Farm', unitLabel: 'kg', step: 0.25, pricePerStep: 12, emoji: '🫛', note: 'Tender green okra' },
-      { id: 'lauki', english: 'Bottle Gourd (Lauki)', hindi: 'लौकी', assamese: 'লাউ', rating: 4.7, topRated: false, inStock: true, farmerId: 'KISAN-02', village: 'Sorbhog Farm', unitLabel: 'pc', step: 1, pricePerStep: 25, emoji: '🥬', note: 'Fresh medium lauki' },
-      { id: 'torai', english: 'Ridge Gourd (Torai)', hindi: 'तोरई', assamese: 'জিকা', rating: 4.6, topRated: false, inStock: true, farmerId: 'KISAN-02', village: 'Sorbhog Farm', unitLabel: 'kg', step: 0.5, pricePerStep: 18, emoji: '🥒', note: 'Soft green ridge gourd' },
-      { id: 'matar', english: 'Green Peas (Matar)', hindi: 'मटर', assamese: 'মটৰ মাহ', rating: 4.9, topRated: false, inStock: true, farmerId: 'KISAN-03', village: 'Pathsala Road', unitLabel: 'kg', step: 0.5, pricePerStep: 35, emoji: '🟢', note: 'Sweet winter green peas' },
-      { id: 'mula', english: 'Radish (Mula)', hindi: 'मूली', assamese: 'মূলা', rating: 4.7, topRated: false, inStock: true, farmerId: 'KISAN-03', village: 'Pathsala Road', unitLabel: 'kg', step: 0.5, pricePerStep: 15, emoji: '🥕', note: 'Crisp radish with leaves' },
-      { id: 'more', english: 'Seasonal Greens / More', hindi: 'अन्य ताजी सब्जी', assamese: 'অন্যান্য সতেজ পাচলি', rating: 4.7, topRated: false, inStock: true, farmerId: 'KISAN-03', village: 'Pathsala Road', unitLabel: 'pack', step: 1, pricePerStep: 25, emoji: '🧺', note: 'Lai Xaak / Pumpkin / Brinjal' }
-    ];
-
-    const DAILY_COMBO = {
-      id: 'daily-combo',
-      name: 'Daily Family Combo Basket (কম্বो बास्केट)',
-      price: 165,
-      farmerIds: ['KISAN-01', 'KISAN-02', 'KISAN-03']
-    };
-[07-12-2026 09:40] Manish Sarma: let state = {
+    const appData = {
       lang: 'en',
-      activeTab: 'home',
-      farmers: JSON.parse(JSON.stringify(INITIAL_FARMERS)),
-      vegetables: JSON.parse(JSON.stringify(INITIAL_VEGETABLES)),
-      cart: {
-        'aaloo': { qty: 1, unitLabel: 'kg', price: 24, label: 'Potato • आलू • আলু', farmerId: 'KISAN-01' },
-        'tamatar': { qty: 0.5, unitLabel: 'kg', price: 20, label: 'Tomato • टमाटर • বিলাহী', farmerId: 'KISAN-02' }
-      },
-      customers: [
-        {
-          id: 'CUST-1',
-          name: 'Binita Sharma',
-          phone: '94350-55101',
-          village: 'Barnagar / Ward 1',
-          moreDetails: 'White Gate, Near Main Road',
-          slot: '7:00 AM – 8:00 AM',
-          confirmMethod: 'WhatsApp',
-          payMethod: 'Cash on Delivery (COD)'
-        }
+      tab: 'home',
+      comboPrice: 165,
+      freeLimit: 250,
+      delFee: 20,
+      farmers: [
+        { id: 'KISAN-01', name: 'Ramen Das (ৰমেন দাস)', phone: '98540-11201', village: 'Barnagar / Barpeta' },
+        { id: 'KISAN-02', name: 'Monirul Islam (মনিৰুল ইছলাম)', phone: '97060-22405', village: 'Sorbhog Farm' },
+        { id: 'KISAN-03', name: 'Hendek Boro (হেন্দেক বড়ো)', phone: '91010-33890', village: 'Pathsala Road' }
       ],
+      vegs: [
+        { id: 'pyaaz', en: 'Onion (Pyaaz)', hi: 'प्याज', as: 'পিঁয়াজ', farmerId: 'KISAN-01', unit: 'kg', step: 0.5, rate: 18, top: true, stock: true, emoji: '🧅' },
+        { id: 'tamatar', en: 'Tomato (Tamatar)', hi: 'टमाटर', as: 'বিলাহী', farmerId: 'KISAN-02', unit: 'kg', step: 0.5, rate: 20, top: true, stock: true, emoji: '🍅' },
+        { id: 'aaloo', en: 'Potato (Aaloo)', hi: 'आलू', as: 'আলু', farmerId: 'KISAN-01', unit: 'kg', step: 1, rate: 24, top: true, stock: true, emoji: '🥔' },
+        { id: 'gobhi', en: 'Cauliflower (Gobhi)', hi: 'गोभी', as: 'ফুলকবি', farmerId: 'KISAN-03', unit: 'pc', step: 1, rate: 30, top: true, stock: true, emoji: '🥦' },
+        { id: 'hari-mirch', en: 'Green Chilli', hi: 'हरी मिर्च', as: 'কেঁচা জলকীয়া', farmerId: 'KISAN-02', unit: 'g', step: 100, rate: 8, top: false, stock: true, emoji: '🌶️' },
+        { id: 'adrak', en: 'Ginger (Adrak)', hi: 'अदरक', as: 'আদা', farmerId: 'KISAN-01', unit: 'g', step: 100, rate: 12, top: false, stock: true, emoji: '🫚' },
+        { id: 'lahsun', en: 'Garlic (Lahsun)', hi: 'लहसुन', as: 'নহৰু', farmerId: 'KISAN-01', unit: 'g', step: 100, rate: 16, top: false, stock: true, emoji: '🧄' },
+        { id: 'dhaniya', en: 'Coriander (Dhaniya)', hi: 'धनिया', as: 'ধনীয়া', farmerId: 'KISAN-03', unit: 'bunch', step: 1, rate: 10, top: false, stock: true, emoji: '🌿' },
+        { id: 'bhindi', en: 'Ladyfinger (Bhindi)', hi: 'भिंडी', as: 'ভেন্দি', farmerId: 'KISAN-02', unit: 'kg', step: 0.25, rate: 12, top: false, stock: true, emoji: '🫛' },
+        { id: 'lauki', en: 'Bottle Gourd (Lauki)', hi: 'लौकी', as: 'লাউ', farmerId: 'KISAN-02', unit: 'pc', step: 1, rate: 25, top: false, stock: true, emoji: '🥬' },
+        { id: 'torai', en: 'Ridge Gourd (Torai)', hi: 'तोरई', as: 'জিকা', farmerId: 'KISAN-02', unit: 'kg', step: 0.5, rate: 18, top: false, stock: true, emoji: '🥒' },
+        { id: 'matar', en: 'Green Peas (Matar)', hi: 'मटर', as: 'মটৰ মাহ', farmerId: 'KISAN-03', unit: 'kg', step: 0.5, rate: 35, top: false, stock: true, emoji: '🟢' },
+        { id: 'mula', en: 'Radish (Mula)', hi: 'मूली', as: 'মূলা', farmerId: 'KISAN-03', unit: 'kg', step: 0.5, rate: 15, top: false, stock: true, emoji: '🥕' },
+        { id: 'more', en: 'More Seasonal Veg', hi: 'अन्य सब्जी', as: 'অন্যান্য পাচলি', farmerId: 'KISAN-03', unit: 'pack', step: 1, rate: 25, top: false, stock: true, emoji: '🧺' }
+      ],
+      cart: {},
       orders: [
         {
-          orderId: 'ORD-101',
-          createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-          customer: {
-            name: 'Binita Sharma',
-            phone: '94350-55101',
-            village: 'Barnagar / Ward 1',
-            moreDetails: 'White Gate, Near Main Road',
-            slot: '7:00 AM – 8:00 AM',
-            confirmMethod: 'WhatsApp',
-            payMethod: 'Cash on Delivery (COD)'
-          },
+          id: 'ORD-101',
+          time: 'Today',
+          name: 'Binita Sharma',
+          phone: '94350-55101',
+          village: 'Ward / Colony 1',
+          pay: 'Cash on Delivery (COD)',
           items: [
-            { label: 'Potato • आलू • আলু', farmerId: 'KISAN-01', qty: 1, unitLabel: 'kg', price: 24 },
-            { label: 'Tomato • टमाटर • বিলাহী', farmerId: 'KISAN-02', qty: 0.5, unitLabel: 'kg', price: 20 }
+            { title: 'Potato (Aaloo)', farmerId: 'KISAN-01', qtyText: '1 kg', price: 24 }
           ],
-          subtotal: 44,
-          deliveryFee: 20,
-          total: 64
+          sub: 24,
+          del: 20,
+          total: 44
         }
       ],
-      selectedSlipOrderId: 'ORD-101'
+      slipId: 'ORD-101'
     };
 
-    function loadState() {
+    function saveAll() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(appData)); } catch (e) {}
+    }
+
+    function loadAll() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(DB_KEY);
         if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.lang && TRANSLATIONS[parsed.lang]) state.lang = parsed.lang;
-        if (typeof parsed.comboPrice === 'number' && parsed.comboPrice > 0) DAILY_COMBO.price = parsed.comboPrice;
-        if (typeof parsed.freeDeliveryThreshold === 'number') FREE_DELIVERY_THRESHOLD = parsed.freeDeliveryThreshold;
-        if (typeof parsed.standardDeliveryFee === 'number') STANDARD_DELIVERY_FEE = parsed.standardDeliveryFee;
-        if (Array.isArray(parsed.farmers) && parsed.farmers.length) state.farmers = parsed.farmers;
-        if (Array.isArray(parsed.vegetables) && parsed.vegetables.length) {
-          state.vegetables = parsed.vegetables.map((v) => ({ inStock: true, ...v }));
-        }
-        if (parsed.cart && typeof parsed.cart === 'object') state.cart = parsed.cart;
-        if (Array.isArray(parsed.customers)) state.customers = parsed.customers;
-        if (Array.isArray(parsed.orders) && parsed.orders.length) {
-          state.orders = parsed.orders;
-          state.selectedSlipOrderId = parsed.selectedSlipOrderId || parsed.orders[0].orderId;
-        }
-      } catch (err) {
-        console.warn('Storage load fallback:', err);
+        const p = JSON.parse(raw);
+        if (p.lang && I18N[p.lang]) appData.lang = p.lang;
+        if (p.comboPrice) appData.comboPrice = p.comboPrice;
+        if (typeof p.freeLimit === 'number') appData.freeLimit = p.freeLimit;
+        if (typeof p.delFee === 'number') appData.delFee = p.delFee;
+        if (Array.isArray(p.farmers) && p.farmers.length) appData.farmers = p.farmers;
+        if (Array.isArray(p.vegs) && p.vegs.length) appData.vegs = p.vegs;
+        if (p.cart && typeof p.cart === 'object') appData.cart = p.cart;
+        if (Array.isArray(p.orders) && p.orders.length) appData.orders = p.orders;
+        if (p.slipId) appData.slipId = p.slipId;
+      } catch (e) {}
+    }
+
+    function notify(msg) {
+      const box = document.getElementById('notice-box');
+      const txt = document.getElementById('notice-text');
+      if (box && txt) {
+        txt.textContent = msg;
+        box.classList.remove('hidden');
       }
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          lang: state.lang,
-          comboPrice: DAILY_COMBO.price,
-          freeDeliveryThreshold: FREE_DELIVERY_THRESHOLD,
-          standardDeliveryFee: STANDARD_DELIVERY_FEE,
-          farmers: state.farmers,
-          vegetables: state.vegetables,
-          cart: state.cart,
-          customers: state.customers,
-          orders: state.orders,
-          selectedSlipOrderId: state.selectedSlipOrderId
-        }));
-      } catch (err) {
-        console.warn('Storage save fallback:', err);
-      }
-    }
-
-    function setLanguage(langCode) {
-      if (!TRANSLATIONS[langCode]) return;
-      state.lang = langCode;
-      document.documentElement.lang = langCode;
-
-      ['en', 'hi', 'as'].forEach((code) => {
-        const btn = document.getElementById(lang-btn-${code});
-[07-12-2026 09:40] Manish Sarma: if (btn) {
-          btn.className = code === langCode
-            ? 'lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-sky-800 text-white shadow-sm'
-            : 'lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-700 hover:bg-slate-200';
+    function appSetLang(code) {
+      if (!I18N[code]) return;
+      appData.lang = code;
+      ['en', 'hi', 'as'].forEach((l) => {
+        const b = document.getElementById('btn-lang-' + l);
+        if (b) {
+          b.className = l === code
+            ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-800 text-white'
+            : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-200';
         }
       });
-
-      const dict = TRANSLATIONS[langCode];
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
+      const d = I18N[code];
+      Object.keys(d).forEach((k) => {
+        const el = document.getElementById('t-' + k);
+        if (el) el.textContent = d[k];
       });
-
-      saveState();
-      renderTopRatedSection();
-      renderVegetableGrid();
-      updateCartSummaryUI();
+      saveAll();
+      renderAll();
     }
 
-    function getVegPrimaryTitle(veg) {
-      if (state.lang === 'hi') {
-        return ${veg.hindi} <span class="text-xs font-normal text-slate-500">(${veg.assamese} / ${veg.english})</span>;
-      }
-      if (state.lang === 'as') {
-        return ${veg.assamese} <span class="text-xs font-normal text-slate-500">(${veg.hindi} / ${veg.english})</span>;
-      }
-      return ${veg.english} <span class="text-xs font-normal text-slate-500">(${veg.hindi} • ${veg.assamese})</span>;
-    }
-
-    function getVegCartLabel(veg) {
-      return ${veg.english} • ${veg.hindi} • ${veg.assamese};
-    }
-
-    let toastTimer = null;
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('status-toast');
-      const msgEl = document.getElementById('status-toast-msg');
-      if (!toast || !msgEl) return;
-
-      toast.className = 'fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-96 z-50 rounded-2xl p-3.5 shadow-lg border text-sm font-bold transition-all no-print ';
-      if (type === 'error') toast.className += 'bg-rose-50 border-rose-200 text-rose-900';
-      else if (type === 'info') toast.className += 'bg-sky-50 border-sky-200 text-sky-900';
-      else toast.className += 'bg-violet-100 border-violet-300 text-violet-950';
-
-      msgEl.textContent = message;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 3400);
-    }
-
-    function hideToast() {
-      const toast = document.getElementById('status-toast');
-      if (toast) toast.classList.add('hidden');
-    }
-
-    function switchTab(tabName) {
-      state.activeTab = tabName;
+    function appSwitchTab(tabName) {
+      appData.tab = tabName;
       ['home', 'kishan', 'order', 'slip', 'rates'].forEach((t) => {
-        const sec = document.getElementById(section-${t});
-        const btn = document.getElementById(tab-${t});
+        const sec = document.getElementById('page-' + t);
+        const btn = document.getElementById('nav-' + t);
         if (sec) sec.classList.toggle('hidden', t !== tabName);
         if (btn) {
           btn.className = t === tabName
-            ? 'tab-btn flex-1 min-w-[115px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-sky-800 text-white shadow-sm'
-            : 'tab-btn flex-1 min-w-[115px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700';
+            ? 'flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-sky-800 text-white'
+            : 'flex-1 min-w-[110px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-800 hover:bg-slate-200';
         }
       });
-
-      if (tabName === 'kishan') renderKishanSection();
-      else if (tabName === 'order') renderOrderSection();
-      else if (tabName === 'slip') renderPackingSlip();
-      else if (tabName === 'rates') renderDailyRatesSection();
-
-      updateCartSummaryUI();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveAll();
+      renderAll();
+      window.scrollTo(0, 0);
     }
 
-    function formatQty(qty, unitLabel) {
-      const num = Number(qty);
-      const cleanNum = Number.isInteger(num) ? num : parseFloat(num.toFixed(2));
-      return ${cleanNum} ${unitLabel};
+    function vegLabel(v) {
+      if (appData.lang === 'hi') return `${v.hi} (${v.en})`;
+      if (appData.lang === 'as') return `${v.as} (${v.en})`;
+      return `${v.en} (${v.hi} • ${v.as})`;
     }
 
-    function getItemPrice(veg, qty) {
-      if (!qty || qty <= 0) return 0;
-      return Math.round((qty / veg.step) * veg.pricePerStep);
+    function cleanQty(q, unit) {
+      const n = Number(q);
+      const val = Number.isInteger(n) ? n : parseFloat(n.toFixed(2));
+      return `${val} ${unit}`;
     }
 
-    function adjustVegetableQty(vegId, deltaSteps) {
-      const veg = state.vegetables.find((v) => v.id === vegId);
-      if (!veg || veg.inStock === false) return;
-
-      const current = state.cart[vegId] ? state.cart[vegId].qty : 0;
-      const nextQty = Math.max(0, parseFloat((current + deltaSteps * veg.step).toFixed(3)));
-[07-12-2026 09:40] Manish Sarma: if (nextQty <= 0) {
-        delete state.cart[vegId];
-        showToast(${veg.english} removed from basket, 'info');
+    function appStepVeg(vegId, dir) {
+      const v = appData.vegs.find((x) => x.id === vegId);
+      if (!v || !v.stock) return;
+      const curQty = appData.cart[vegId] ? appData.cart[vegId].qty : 0;
+      const nextQty = Math.max(0, parseFloat((curQty + dir * v.step).toFixed(3)));
+      if (nextQty <= 0) {
+        delete appData.cart[vegId];
       } else {
-        state.cart[vegId] = {
+        appData.cart[vegId] = {
+          id: v.id,
+          title: vegLabel(v),
+          farmerId: v.farmerId,
           qty: nextQty,
-          unitLabel: veg.unitLabel,
-          price: getItemPrice(veg, nextQty),
-          label: getVegCartLabel(veg),
-          farmerId: veg.farmerId
+          unit: v.unit,
+          qtyText: cleanQty(nextQty, v.unit),
+          price: Math.round((nextQty / v.step) * v.rate)
         };
       }
-
-      saveState();
-      renderTopRatedSection();
-      renderVegetableGrid();
-      updateCartSummaryUI();
-      if (state.activeTab === 'order') renderCartItemsList();
+      saveAll();
+      renderAll();
+      notify(`${v.en}: ${nextQty > 0 ? cleanQty(nextQty, v.unit) : 'Removed'}`);
     }
 
-    function setVegetableDirectQty(vegId, rawValue) {
-      const veg = state.vegetables.find((v) => v.id === vegId);
-      if (!veg || veg.inStock === false) return;
-
-      const parsed = parseFloat(rawValue);
-      if (isNaN(parsed) || parsed <= 0) {
-        delete state.cart[vegId];
-      } else {
-        const cleanQty = parseFloat(parsed.toFixed(3));
-        state.cart[vegId] = {
-          qty: cleanQty,
-          unitLabel: veg.unitLabel,
-          price: getItemPrice(veg, cleanQty),
-          label: getVegCartLabel(veg),
-          farmerId: veg.farmerId
-        };
-      }
-      saveState();
-      renderTopRatedSection();
-      renderVegetableGrid();
-      updateCartSummaryUI();
-      if (state.activeTab === 'order') renderCartItemsList();
-    }
-
-    function addDailyComboToCart() {
-      const existing = state.cart[DAILY_COMBO.id];
-      const nextQty = existing ? existing.qty + 1 : 1;
-      state.cart[DAILY_COMBO.id] = {
-        qty: nextQty,
-        unitLabel: 'basket',
-        price: nextQty * DAILY_COMBO.price,
-        label: DAILY_COMBO.name,
-        farmerId: DAILY_COMBO.farmerIds.join(', '),
-        isCombo: true
+    function appAddCombo() {
+      const cur = appData.cart.combo ? appData.cart.combo.qty : 0;
+      const next = cur + 1;
+      appData.cart.combo = {
+        id: 'combo',
+        title: I18N[appData.lang].comboTitle,
+        farmerId: 'KISAN-01, KISAN-02, KISAN-03',
+        qty: next,
+        unit: 'basket',
+        qtyText: `${next} basket`,
+        price: next * appData.comboPrice
       };
-      saveState();
-      updateCartSummaryUI();
-      showToast(Daily Combo Basket (${nextQty}) added!);
+      saveAll();
+      renderAll();
+      notify(`Daily Combo (${next}) added!`);
     }
 
-    function updateCartEntryQty(key, delta) {
-      const entry = state.cart[key];
-      if (!entry) return;
-
-      if (entry.isCombo) {
-        const next = entry.qty + delta;
-        if (next <= 0) delete state.cart[key];
-        else {
-          entry.qty = next;
-          entry.price = next * DAILY_COMBO.price;
-        }
-      } else {
-        const veg = state.vegetables.find((v) => v.id === key);
-        const step = veg ? veg.step : 0.5;
-        const unitPrice = veg ? veg.pricePerStep : entry.price / (entry.qty || 1);
-        const nextQty = parseFloat((entry.qty + delta * step).toFixed(3));
-        if (nextQty <= 0) delete state.cart[key];
-        else {
-          entry.qty = nextQty;
-          entry.price = veg ? getItemPrice(veg, nextQty) : Math.round((nextQty / step) * unitPrice);
-        }
-      }
-
-      saveState();
-      renderTopRatedSection();
-      renderVegetableGrid();
-      updateCartSummaryUI();
-      renderCartItemsList();
+    function appClearCart() {
+      appData.cart = {};
+      saveAll();
+      renderAll();
+      notify('Basket cleared');
     }
 
-    function clearCart() {
-      state.cart = {};
-      saveState();
-      renderTopRatedSection();
-      renderVegetableGrid();
-      updateCartSummaryUI();
-      renderCartItemsList();
-      showToast('Basket cleared', 'info');
+    function totals() {
+      const items = Object.values(appData.cart);
+      const sub = items.reduce((a, b) => a + b.price, 0);
+      const isFree = sub > appData.freeLimit;
+      const del = sub === 0 ? 0 : (isFree ? 0 : appData.delFee);
+      return { items, sub, del, total: sub + del, isFree };
     }
 
-    function getCartTotals() {
-      const entries = Object.values(state.cart);
-      const itemCount = entries.length;
-      const subtotal = entries.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
-      const isFreeDelivery = subtotal > FREE_DELIVERY_THRESHOLD;
-      const deliveryFee = subtotal === 0 ? 0 : (isFreeDelivery ? 0 : STANDARD_DELIVERY_FEE);
-      const grandTotal = subtotal + deliveryFee;
-      const amountNeededForFree = Math.max(0, (FREE_DELIVERY_THRESHOLD + 1) - subtotal);
-      return { itemCount, subtotal, deliveryFee, grandTotal, entries, isFreeDelivery, amountNeededForFree };
-    }
+    function renderHome() {
+      const { sub, isFree } = totals();
+      const badge = document.getElementById('delivery-status-badge');
+      if (badge) {
+        badge.textContent = isFree
+          ? `🎉 FREE Delivery Unlocked (> ₹${appData.freeLimit})!`
+          : `🚚 Order > ₹${appData.freeLimit} for FREE Delivery (₹${appData.delFee} below)`;
+      }
+      const cp = document.getElementById('combo-price-text');
+      if (cp) cp.textContent = `₹${appData.comboPrice}`;
+      const cn = document.getElementById('combo-added-note');
+      if (cn) cn.textContent = appData.cart.combo ? `Added: ${appData.cart.combo.qty} (₹${appData.cart.combo.price})` : '';
 
-    function updateCartSummaryUI() {
-      const { itemCount, subtotal, grandTotal, isFreeDelivery, amountNeededForFree } = getCartTotals();
-      const countEl = document.getElementById('header-item-count');
-      const priceEl = document.getElementById('header-total-price');
-      if (countEl) countEl.textContent = String(itemCount);
-      if (priceEl) priceEl.textContent = ₹${subtotal};
-[07-12-2026 09:40] Manish Sarma: const progressPill = document.getElementById('free-delivery-progress-pill');
-      if (progressPill) {
-        if (isFreeDelivery) {
-          progressPill.textContent = 🎉 Unlocked: FREE Delivery (> ₹${FREE_DELIVERY_THRESHOLD})!;
-          progressPill.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300';
-        } else {
-          progressPill.textContent = 🚚 Add ₹${amountNeededForFree} more for FREE Delivery (> ₹${FREE_DELIVERY_THRESHOLD});
-          progressPill.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-200';
-        }
+      // Farmer filter options
+      const ff = document.getElementById('farmer-filter');
+      if (ff) {
+        const prev = ff.value || 'ALL';
+        ff.innerHTML = '<option value="ALL">All Farmer IDs</option>' +
+          appData.farmers.map((f) => `<option value="${f.id}">${f.id} — ${f.name.split('(')[0]}</option>`).join('');
+        if ([...ff.options].some((o) => o.value === prev)) ff.value = prev;
       }
 
-      const basketBanner = document.getElementById('basket-delivery-banner');
-      if (basketBanner) {
-        if (subtotal === 0) {
-          basketBanner.textContent = 🚚 Orders above ₹${FREE_DELIVERY_THRESHOLD} get FREE Delivery! (₹${STANDARD_DELIVERY_FEE} below ₹${FREE_DELIVERY_THRESHOLD});
-          basketBanner.className = 'p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-950';
-        } else if (isFreeDelivery) {
-          basketBanner.textContent = 🎉 Order above ₹${FREE_DELIVERY_THRESHOLD} — FREE Delivery applied (₹0)!;
-          basketBanner.className = 'p-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-xs font-bold text-emerald-950';
-        } else {
-          basketBanner.textContent = 🚚 Add ₹${amountNeededForFree} more for FREE Delivery (Current charge: ₹${STANDARD_DELIVERY_FEE});
-          basketBanner.className = 'p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-950';
-        }
-      }
-
-      const comboText = document.getElementById('combo-in-cart-text');
-      const comboCardPrice = document.getElementById('combo-card-price');
-      if (comboCardPrice) comboCardPrice.textContent = ₹${DAILY_COMBO.price};
-      if (comboText) {
-        const comboEntry = state.cart[DAILY_COMBO.id];
-        comboText.textContent = comboEntry ? ✓ ${comboEntry.qty} Combo in basket (₹${comboEntry.price}) : '';
-      }
-
-      const stickyBar = document.getElementById('mobile-sticky-bar');
-      const stickyCount = document.getElementById('sticky-count-text');
-      const stickyTotal = document.getElementById('sticky-total-text');
-      if (stickyBar && stickyCount && stickyTotal) {
-        if (itemCount > 0 && state.activeTab === 'home') {
-          stickyBar.classList.remove('hidden');
-          stickyCount.textContent = ${itemCount} items • ${isFreeDelivery ? 'FREE Delivery' : +₹${STANDARD_DELIVERY_FEE} Delivery};
-          stickyTotal.textContent = Total: ₹${grandTotal};
-        } else {
-          stickyBar.classList.add('hidden');
-        }
-      }
-    }
-
-    function renderTopRatedSection() {
-      const container = document.getElementById('top-rated-grid');
-      if (!container) return;
-
-      const topVegs = state.vegetables.filter((v) => v.topRated && v.inStock !== false);
-      container.innerHTML = topVegs.map((veg) => {
-        const cartItem = state.cart[veg.id];
-        const qty = cartItem ? cartItem.qty : 0;
-        return `
-          <div class="rounded-2xl p-3.5 bg-slate-50 border ${qty > 0 ? 'border-violet-400 bg-violet-50/40' : 'border-slate-200'} flex flex-col justify-between gap-2.5">
-            <div class="flex items-start justify-between gap-2">
+      // Top rated
+      const topBox = document.getElementById('top-rated-list');
+      if (topBox) {
+        topBox.innerHTML = appData.vegs.filter((v) => v.top && v.stock).map((v) => {
+          const c = appData.cart[v.id];
+          return `
+            <div class="rounded-xl p-3 bg-slate-50 border border-slate-200 flex flex-col justify-between gap-2">
               <div>
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">★ ${veg.rating}</span>
-                  <span class="font-mono text-[11px] font-bold text-sky-900">${veg.farmerId}</span>
+                <div class="flex justify-between text-xs font-bold">
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900">★ 4.9</span>
+                  <span class="font-mono text-sky-900">${v.farmerId}</span>
                 </div>
-                <h4 class="font-bold text-sm text-slate-900 mt-1.5">${getVegPrimaryTitle(veg)}</h4>
-                <p class="text-xs font-bold text-slate-700 mt-0.5">₹${veg.pricePerStep} / ${formatQty(veg.step, veg.unitLabel)}</p>
+                <div class="font-bold text-sm mt-1">${v.emoji} ${vegLabel(v)}</div>
+                <div class="text-xs font-bold text-slate-600 mt-0.5">₹${v.rate} / ${cleanQty(v.step, v.unit)}</div>
               </div>
-              <span class="text-2xl">${veg.emoji}</span>
+              <div class="flex items-center justify-between pt-2 border-t">
+                <span class="text-xs font-bold text-slate-500">${c ? c.qtyText : '0'}</span>
+                <button type="button" onclick="appStepVeg('${v.id}', 1)" class="px-3 py-1 rounded-lg bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-xs border border-violet-300">+ Add</button>
+              </div>
             </div>
-[07-12-2026 09:40] Manish Sarma: <div class="flex items-center justify-between pt-2 border-t border-slate-200/80">
-              <span class="text-xs font-bold text-slate-600">
-                ${qty > 0 ? Added: ${formatQty(qty, veg.unitLabel)} : 'Fresh Harvest'}
-              </span>
-              <button
-                type="button"
-                onclick="adjustVegetableQty('${veg.id}', 1)"
-                class="px-3 py-1.5 rounded-xl bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold text-xs transition border border-violet-300"
-              >
-                + Add
-              </button>
-            </div>
-          </div>
-        ;
-      }).join('');
-    }
-
-    function populateFarmerFilterDropdown() {
-      const select = document.getElementById('veg-farmer-filter');
-      if (!select) return;
-      const currentVal = select.value || 'ALL';
-      select.innerHTML = '<option value="ALL">All Farmer IDs</option>';
-      state.farmers.forEach((f) => {
-        const opt = document.createElement('option');
-        opt.value = f.id;
-        opt.textContent = ${f.id} — ${f.name.split('(')[0].trim()};
-        select.appendChild(opt);
-      });
-      if ([...select.options].some((o) => o.value === currentVal)) select.value = currentVal;
-    }
-
-    function renderVegetableGrid() {
-      populateFarmerFilterDropdown();
-      const grid = document.getElementById('vegetable-grid');
-      if (!grid) return;
-
-      const searchQuery = (document.getElementById('veg-search-input')?.value || '').trim().toLowerCase();
-      const farmerFilter = document.getElementById('veg-farmer-filter')?.value || 'ALL';
-
-      const filtered = state.vegetables.filter((veg) => {
-        const matchesFarmer = farmerFilter === 'ALL' || veg.farmerId === farmerFilter;
-        const matchesSearch =
-          !searchQuery ||
-          veg.hindi.toLowerCase().includes(searchQuery) ||
-          veg.english.toLowerCase().includes(searchQuery) ||
-          veg.assamese.toLowerCase().includes(searchQuery) ||
-          veg.farmerId.toLowerCase().includes(searchQuery) ||
-          veg.village.toLowerCase().includes(searchQuery);
-        return matchesFarmer && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm font-bold">No vegetables matched your search.</div>;
-        return;
+          `;
+        }).join('');
       }
 
-      grid.innerHTML = filtered.map((veg, idx) => {
-        const isAvailable = veg.inStock !== false;
-        const cartItem = state.cart[veg.id];
-        const currentQty = cartItem ? cartItem.qty : 0;
-        const currentPrice = cartItem ? cartItem.price : 0;
-        const farmerObj = state.farmers.find((f) => f.id === veg.farmerId);
-        const farmerShortName = farmerObj ? farmerObj.name.split('(')[0].trim() : 'Local Farmer';
+      // All 14 vegs
+      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const fVal = document.getElementById('farmer-filter')?.value || 'ALL';
+      const grid = document.getElementById('veg-grid');
+      if (grid) {
+        const list = appData.vegs.filter((v) => {
+          const okF = fVal === 'ALL' || v.farmerId === fVal;
+          const okQ = !q || v.en.toLowerCase().includes(q) || v.hi.includes(q) || v.as.includes(q) || v.farmerId.toLowerCase().includes(q);
+          return okF && okQ;
+        });
 
-        return 
-          <div class="bg-white rounded-2xl p-4 border ${!isAvailable ? 'opacity-65 border-slate-200 bg-slate-50' : currentQty > 0 ? 'border-violet-400 ring-1 ring-violet-200' : 'border-slate-200'} shadow-sm flex flex-col justify-between gap-3 transition">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
+        grid.innerHTML = list.map((v) => {
+          const c = appData.cart[v.id];
+          return `
+            <div class="bg-white rounded-2xl p-4 border ${c ? 'border-violet-400' : 'border-slate-200'} shadow-sm flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-900 border border-sky-200">🪪 ${v.farmerId}</span>
+                  <span class="text-xl">${v.emoji}</span>
+                </div>
+                <h4 class="font-bold text-sm sm:text-base text-slate-900">${vegLabel(v)}</h4>
+                <p class="text-xs text-slate-600 mt-1">Rate: <strong class="font-bold text-slate-900">₹${v.rate}</strong> / ${cleanQty(v.step, v.unit)}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-slate-400">#${idx + 1}</span>
-                  <span class="text-[11px] font-bold text-amber-700">★ ${veg.rating}</span>
-                  ${!isAvailable ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">Out of Stock</span>' : ''}
+                  <button type="button" onclick="appStepVeg('${v.id}', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">−</button>
+                  <span class="text-xs font-bold px-2 min-w-[54px] text-center">${c ? c.qtyText : '0 ' + v.unit}</span>
+                  <button type="button" onclick="appStepVeg('${v.id}', 1)" class="w-8 h-8 rounded-lg bg-violet-200 hover:bg-violet-300 text-violet-950 font-bold border border-violet-300">+</button>
                 </div>
-                <button
-                  type="button"
-                  onclick="inspectFarmer('${veg.farmerId}')"
-                  class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 transition"
-                >
-                  🪪 ${veg.farmerId}
-                </button>
+                <span class="text-sm font-bold text-sky-900">₹${c ? c.price : 0}</span>
               </div>
-[07-12-2026 09:40] Manish Sarma: <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h4 class="font-bold text-base text-slate-900 leading-snug">${getVegPrimaryTitle(veg)}</h4>
-                  <p class="text-[11px] text-slate-500 mt-0.5">🌾 ${farmerShortName} • ${veg.village}</p>
-                </div>
-                <span class="text-2xl select-none">${veg.emoji || '🥬'}</span>
-              </div>
-
-              <p class="text-xs text-slate-600 mt-2 bg-slate-50 px-2.5 py-1.5 rounded-lg">
-                ${veg.note} • <strong class="font-bold text-slate-900">₹${veg.pricePerStep}</strong> / ${formatQty(veg.step, veg.unitLabel)}
-              </p>
             </div>
-
-            <div class="pt-2 border-t border-slate-100">
-              ${
-                !isAvailable
-                  ? '<div class="text-center py-2 rounded-xl bg-slate-100 text-xs font-bold text-slate-500">Out of Stock Today</div>'
-                  : 
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="adjustVegetableQty('${veg.id}', -1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-slate-800 flex items-center justify-center transition">−</button>
-                  <div class="flex items-center bg-slate-50 border border-slate-300 rounded-xl px-2 py-1">
-                    <input type="number" step="${veg.step}" min="0" value="${currentQty > 0 ? currentQty : ''}" placeholder="0" onchange="setVegetableDirectQty('${veg.id}', this.value)" class="w-14 text-center font-bold text-sm bg-transparent focus:outline-none text-slate-900" />
-                    <span class="text-[11px] text-slate-500 font-bold ml-0.5">${veg.unitLabel}</span>
-                  </div>
-                  <button type="button" onclick="adjustVegetableQty('${veg.id}', 1)" class="w-9 h-9 rounded-xl bg-violet-200 hover:bg-violet-300 active:scale-95 font-bold text-violet-950 flex items-center justify-center transition border border-violet-300">+</button>
-                </div>
-                <div class="text-right">
-                  <span class="block text-[10px] text-slate-400">Total</span>
-                  <span class="font-bold text-sm ${currentPrice > 0 ? 'text-sky-900' : 'text-slate-400'}">₹${currentPrice}</span>
-                </div>
-              </div>
-              }
-            </div>
-          </div>
-        ;
-      }).join('');
-    }
-
-    function inspectFarmer(farmerId) {
-      switchTab('kishan');
-      const sel = document.getElementById('kishan-edit-select');
-      if (sel && [...sel.options].some((o) => o.value === farmerId)) {
-        sel.value = farmerId;
-        onKishanSelectChange();
+          `;
+        }).join('');
       }
     }
 
-    function renderKishanSection() {
-      populateKishanSelect();
-      renderKishanVegCheckboxes();
-      renderKishanCards();
-    }
-
-    function populateKishanSelect() {
-      const sel = document.getElementById('kishan-edit-select');
-      if (!sel) return;
-      const current = sel.value || 'NEW';
-      sel.innerHTML = '<option value="NEW">+ Add New Farmer (Auto Final ID)</option>';
-      state.farmers.forEach((f) => {
-        const opt = document.createElement('option');
-        opt.value = f.id;
-        opt.textContent = Edit / Update: ${f.id} (${f.name.split('(')[0].trim()})`;
-        sel.appendChild(opt);
-      });
-      if ([...sel.options].some((o) => o.value === current)) sel.value = current;
-    }
-
-    function renderKishanVegCheckboxes(selectedVegIds = []) {
-      const container = document.getElementById('kishan-veg-checkboxes');
-      if (!container) return;
-      container.innerHTML = state.vegetables.map((veg) => {
-        const checked = selectedVegIds.includes(veg.id) ? 'checked' : '';
-[07-12-2026 09:40] Manish Sarma: return <label class="flex items-center gap-1.5 text-xs text-slate-800 cursor-pointer py-0.5"><input type="checkbox" name="kishanVeg" value="${veg.id}" ${checked} class="accent-violet-600 rounded" /><span>${veg.english} / ${veg.assamese}</span></label>;
-      }).join('');
-    }
-
-    function onKishanSelectChange() {
-      const sel = document.getElementById('kishan-edit-select');
-      if (!sel) return;
-      const val = sel.value;
-      const titleEl = document.getElementById('kishan-form-title');
-
-      if (val === 'NEW') {
-        if (titleEl) titleEl.textContent = 'Create New Farmer ID (Final ID)';
+    function onKishanModeChange() {
+      const m = document.getElementById('kishan-mode')?.value;
+      if (m === 'NEW') {
         document.getElementById('kishan-name').value = '';
         document.getElementById('kishan-phone').value = '';
         document.getElementById('kishan-village').value = '';
-        document.getElementById('kishan-harvest').value = '5:30 AM – 6:30 AM';
-        document.getElementById('kishan-id-code').value = KISAN-${String(state.farmers.length + 1).padStart(2, '0')};
-        renderKishanVegCheckboxes([]);
-        return;
-      }
-
-      const farmer = state.farmers.find((f) => f.id === val);
-      if (farmer) {
-        if (titleEl) titleEl.textContent = Update Farmer ID (${farmer.id});
-        document.getElementById('kishan-name').value = farmer.name;
-        document.getElementById('kishan-phone').value = farmer.phone;
-        document.getElementById('kishan-village').value = farmer.village;
-        document.getElementById('kishan-harvest').value = farmer.harvestTime || '5:30 AM – 6:30 AM';
-        document.getElementById('kishan-id-code').value = farmer.id;
-        renderKishanVegCheckboxes(farmer.vegIds || []);
-      }
-    }
-
-    function resetKishanForm() {
-      const sel = document.getElementById('kishan-edit-select');
-      if (sel) sel.value = 'NEW';
-      onKishanSelectChange();
-    }
-
-    function handleKishanFormSubmit(event) {
-      event.preventDefault();
-      try {
-        const mode = document.getElementById('kishan-edit-select').value;
-        const name = document.getElementById('kishan-name').value.trim();
-        const phone = document.getElementById('kishan-phone').value.trim();
-        const village = document.getElementById('kishan-village').value.trim();
-        const harvestTime = document.getElementById('kishan-harvest').value.trim() || '5:30 AM – 6:30 AM';
-        const newIdCode = document.getElementById('kishan-id-code').value.trim().toUpperCase();
-        if (!name  !phone  !village || !newIdCode) return;
-
-        const checkedVegIds = [...document.querySelectorAll('input[name="kishanVeg"]:checked')].map((el) => el.value);
-
-        if (mode === 'NEW') {
-          if (state.farmers.some((f) => f.id.toUpperCase() === newIdCode)) {
-            showToast(ID "${newIdCode}" already exists., 'error');
-            return;
-          }
-          state.farmers.push({ id: newIdCode, name, phone, village, harvestTime, vegIds: checkedVegIds });
-          showToast(New Farmer ID "${newIdCode}" saved!);
-        } else {
-          const idx = state.farmers.findIndex((f) => f.id === mode);
-          if (idx !== -1) {
-            const oldId = state.farmers[idx].id;
-            state.farmers[idx] = { id: newIdCode, name, phone, village, harvestTime, vegIds: checkedVegIds };
-            if (oldId !== newIdCode) {
-              state.vegetables.forEach((v) => { if (v.farmerId === oldId) v.farmerId = newIdCode; });
-            }
-            showToast(Farmer Profile "${newIdCode}" updated!);
-          }
-        }
-
-        checkedVegIds.forEach((vid) => {
-          const veg = state.vegetables.find((v) => v.id === vid);
-          if (veg) { veg.farmerId = newIdCode; veg.village = village; }
-        });
-
-        saveState();
-        renderKishanSection();
-        renderTopRatedSection();
-        renderVegetableGrid();
-        resetKishanForm();
-      } catch (err) {
-        console.error(err);
-        showToast('Error saving farmer details.', 'error');
-      }
-    }
-[07-12-2026 09:45] Manish Sarma: function renderKishanCards() {
-      const container = document.getElementById('kishan-cards-list');
-      const badge = document.getElementById('kishan-total-badge');
-      if (!container) return;
-      if (badge) badge.textContent = ${state.farmers.length} Farmers;
-
-      container.innerHTML = state.farmers.map((f) => {
-        const vegNames = (f.vegIds || []).map((vid) => {
-          const v = state.vegetables.find((item) => item.id === vid);
-          return v ? ${v.english} (${v.assamese}) : vid;
-        });
-
-        return 
-          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-800 text-white">${f.id}</span>
-                <span class="text-[11px] font-bold text-slate-500">🌾 ${f.harvestTime || 'Morning Harvest'}</span>
-              </div>
-              <h3 class="font-bold text-base text-slate-900 mt-2">${f.name}</h3>
-              <p class="text-xs text-slate-600 mt-0.5">📍 Village: <strong class="font-bold">${f.village}</strong></p>
-              <p class="text-xs text-slate-600 mt-0.5">📞 Phone: <span class="font-mono font-bold">${f.phone}</span></p>
-              <div class="mt-2.5 flex flex-wrap gap-1">
-                ${vegNames.length ? vegNames.map((vn) => <span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 font-medium">${vn}</span>).join('') : '<span class="text-[11px] text-slate-400">No vegetables assigned</span>'}
-              </div>
-            </div>
-            <div class="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
-              <button type="button" onclick="selectFarmerForEdit('${f.id}')" class="text-xs font-bold text-violet-900 bg-violet-100 hover:bg-violet-200 px-2.5 py-1.5 rounded-lg transition">✏️ Edit</button>
-              <button type="button" onclick="filterHomeByFarmer('${f.id}')" class="text-xs font-bold text-slate-700 hover:text-slate-900 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 transition">View Veg →</button>
-            </div>
-          </div>
-        ;
-      }).join('');
-    }
-
-    function selectFarmerForEdit(farmerId) {
-      const sel = document.getElementById('kishan-edit-select');
-      if (sel) {
-        sel.value = farmerId;
-        onKishanSelectChange();
-        document.getElementById('kishan-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function filterHomeByFarmer(farmerId) {
-      switchTab('home');
-      const filterEl = document.getElementById('veg-farmer-filter');
-      if (filterEl) {
-        filterEl.value = farmerId;
-        renderVegetableGrid();
-      }
-    }
-
-    function toggleOnlinePaymentBox() {
-      const payRadio = document.querySelector('input[name="payMethod"]:checked');
-      const box = document.getElementById('online-payment-box');
-      if (!box) return;
-      box.classList.toggle('hidden', !(payRadio && payRadio.value.includes('Online')));
-    }
-
-    function renderOrderSection() {
-      renderCartItemsList();
-      renderSavedCustomersList();
-      toggleOnlinePaymentBox();
-    }
-
-    function renderCartItemsList() {
-      const listEl = document.getElementById('cart-items-list');
-      const subtotalEl = document.getElementById('cart-subtotal');
-      const deliveryEl = document.getElementById('cart-delivery');
-      const grandEl = document.getElementById('cart-grand-total');
-      if (!listEl) return;
-
-      const { entries, subtotal, deliveryFee, grandTotal, isFreeDelivery } = getCartTotals();
-
-      if (entries.length === 0) {
-        listEl.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs text-slate-500 space-y-2"><p class="font-bold">Your basket is empty.</p><button type="button" onclick="switchTab('home')" class="px-3.5 py-1.5 rounded-lg bg-violet-200 text-violet-950 font-bold">Select
-[07-12-2026 09:45] Manish Sarma: Vegetables</button></div>;
+        document.getElementById('kishan-id').value = `KISAN-0${appData.farmers.length + 1}`;
       } else {
-        listEl.innerHTML = Object.entries(state.cart).map(([key, item]) => 
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="min-w-0">
-              <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${item.label}</p>
-              <p class="text-[11px] text-slate-500"><span class="font-mono font-bold text-sky-900">${item.farmerId}</span> • ${formatQty(item.qty, item.unitLabel)}</p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="updateCartEntryQty('${key}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-xs hover:bg-slate-100">−</button>
-              <span class="text-xs font-bold text-slate-900 min-w-[44px] text-center">₹${item.price}</span>
-              <button type="button" onclick="updateCartEntryQty('${key}', 1)" class="w-7 h-7 rounded-lg bg-violet-200 text-violet-950 font-bold text-xs hover:bg-violet-300 border border-violet-300">+</button>
-            </div>
+        const f = appData.farmers.find((x) => x.id === m);
+        if (f) {
+          document.getElementById('kishan-name').value = f.name;
+          document.getElementById('kishan-phone').value = f.phone;
+          document.getElementById('kishan-village').value = f.village;
+          document.getElementById('kishan-id').value = f.id;
+        }
+      }
+    }
+
+    function appSaveFarmer(e) {
+      e.preventDefault();
+      const mode = document.getElementById('kishan-mode').value;
+      const name = document.getElementById('kishan-name').value.trim();
+      const phone = document.getElementById('kishan-phone').value.trim();
+      const village = document.getElementById('kishan-village').value.trim();
+      const id = document.getElementById('kishan-id').value.trim().toUpperCase();
+      if (!name || !phone || !village || !id) return;
+
+      if (mode === 'NEW') {
+        appData.farmers.push({ id, name, phone, village });
+      } else {
+        const idx = appData.farmers.findIndex((x) => x.id === mode);
+        if (idx !== -1) appData.farmers[idx] = { id, name, phone, village };
+      }
+      saveAll();
+      renderKishan();
+      notify(`Saved ${id}`);
+    }
+
+    function renderKishan() {
+      const sel = document.getElementById('kishan-mode');
+      if (sel) {
+        const cur = sel.value || 'NEW';
+        sel.innerHTML = '<option value="NEW">+ Add New Farmer</option>' +
+          appData.farmers.map((f) => `<option value="${f.id}">Edit ${f.id}</option>`).join('');
+        if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+      }
+      const cards = document.getElementById('kishan-cards');
+      if (cards) {
+        cards.innerHTML = appData.farmers.map((f) => `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-800 text-white">${f.id}</span>
+            <div class="font-bold text-sm text-slate-900 pt-1">${f.name}</div>
+            <div class="text-xs text-slate-600">📍 ${f.village} • 📞 ${f.phone}</div>
           </div>
-        ).join('');
-      }
-
-      if (subtotalEl) subtotalEl.textContent = ₹${subtotal};
-      if (deliveryEl) {
-        if (subtotal === 0) {
-          deliveryEl.textContent = '₹0';
-          deliveryEl.className = 'font-bold text-slate-500';
-        } else if (isFreeDelivery) {
-          deliveryEl.textContent = 'FREE (₹0)';
-          deliveryEl.className = 'font-bold text-emerald-700';
-        } else {
-          deliveryEl.textContent = ₹${deliveryFee};
-          deliveryEl.className = 'font-bold text-amber-800';
-        }
-      }
-      if (grandEl) grandEl.textContent = ₹${grandTotal};
-    }
-
-    function getCustomerFormData() {
-      const confirmRadio = document.querySelector('input[name="confirmMethod"]:checked');
-      const payRadio = document.querySelector('input[name="payMethod"]:checked');
-      const upiRef = (document.getElementById('cust-upi-ref')?.value || '').trim();
-      const basePay = payRadio ? payRadio.value : 'Cash on Delivery (COD)';
-      const fullPay = upiRef && basePay.includes('Online') ? ${basePay} [Ref: ${upiRef}] : basePay;
-
-      return {
-        name: (document.getElementById('cust-name')?.value || '').trim(),
-        phone: (document.getElementById('cust-phone')?.value || '').trim(),
-        village: (document.getElementById('cust-village')?.value || '').trim(),
-        moreDetails: (document.getElementById('cust-more')?.value || '').trim(),
-        slot: document.getElementById('cust-slot')?.value || '7:00 AM – 8:00 AM',
-        confirmMethod: confirmRadio ? confirmRadio.value : 'WhatsApp',
-        payMethod: fullPay
-      };
-    }
-
-    function handleOrderSubmit(event) {
-      event.preventDefault();
-      try {
-        const { entries, subtotal, deliveryFee, grandTotal } = getCartTotals();
-        if (entries.length === 0) {
-          showToast('Please select at least one vegetable or combo first.', 'error');
-          return;
-        }
-        const cust = getCustomerFormData();
-        if (!cust.name || !cust.phone || !cust.village) {
-          showToast('Please fill Customer Name, Phone and Village/Colony.', 'error');
-          return;
-        }
-
-        const existingIdx = state.customers.findIndex((c) => c.phone === cust.phone || c.name.toLowerCase() === cust.name.toLowerCase());
-        if (existingIdx !== -1) state.customers[existingIdx] = { ...state.customers[existingIdx], ...cust };
-        else state.customers.unshift({ id: CUST-${Date.now().toString().slice(-4)}, ...cust });
-
-        const orderId = ORD-${101 + state.orders.length}`;
-        state.orders.unshift({
-          orderId,
-          createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-[07-12-2026 09:45] Manish Sarma: customer: cust,
-          items: entries.map((i) => ({ ...i })),
-          subtotal,
-          deliveryFee,
-          total: grandTotal
-        });
-        state.selectedSlipOrderId = orderId;
-        saveState();
-        renderSavedCustomersList();
-        showToast(Order ${orderId} confirmed!);
-        switchTab('slip');
-      } catch (err) {
-        console.error(err);
-        showToast('Error saving order.', 'error');
+        `).join('');
       }
     }
 
-    function shareOrderOnWhatsApp() {
-      const { entries, subtotal, deliveryFee, grandTotal, isFreeDelivery } = getCartTotals();
-      if (entries.length === 0) {
-        showToast('Add vegetables before sharing on WhatsApp.', 'error');
+    function appPlaceOrder(e) {
+      e.preventDefault();
+      const { items, sub, del, total } = totals();
+      if (!items.length) {
+        notify('Please add at least one vegetable first!');
         return;
       }
-      const cust = getCustomerFormData();
-      const deliveryText = isFreeDelivery ? 'FREE (₹0)' : ₹${deliveryFee};
-      const lines = [
-        '❄️ *Frevege — Fresh Vegetable Order*',
-        Customer: ${cust.name || '—'} (${cust.phone || '—'}),
-        Colony/Village: ${cust.village || '—'} ${cust.moreDetails ? '(' + cust.moreDetails + ')' : ''},
-        Slot: ${cust.slot} | Confirm: ${cust.confirmMethod},
-        Payment: ${cust.payMethod},
-        ...entries.map((i) => • ${i.label} — ${formatQty(i.qty, i.unitLabel)} [ID: ${i.farmerId}] = ₹${i.price}),
-        Subtotal: ₹${subtotal} | Delivery: ${deliveryText} | *Total: ₹${grandTotal}*
-      ];
-      window.open(https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}, '_blank', 'noopener,noreferrer');
-    }
+      const name = document.getElementById('ord-name').value.trim();
+      const phone = document.getElementById('ord-phone').value.trim();
+      const village = document.getElementById('ord-village').value.trim();
+      const pay = document.querySelector('input[name="payMode"]:checked')?.value || 'Cash on Delivery (COD)';
+      const orderId = `ORD-${101 + appData.orders.length}`;
 
-    function renderSavedCustomersList() {
-      const el = document.getElementById('saved-customers-list');
-      if (!el) return;
-      if (!state.customers.length) {
-        el.innerHTML = '<p class="text-xs text-slate-400">No saved customers yet.</p>';
-        return;
-      }
-      el.innerHTML = state.customers.map((c, idx) => 
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${c.name}</p>
-            <p class="text-[11px] text-slate-600 truncate">📞 ${c.phone} • ${c.village}</p>
-          </div>
-          <button type="button" onclick="loadCustomerToForm(${idx})" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-950 border border-violet-300 transition shrink-0">Load</button>
-        </div>
-      ).join('');
-    }
-
-    function loadCustomerToForm(idx) {
-      const c = state.customers[idx];
-      if (!c) return;
-      document.getElementById('cust-name').value = c.name || '';
-      document.getElementById('cust-phone').value = c.phone || '';
-      document.getElementById('cust-village').value = c.village || '';
-      document.getElementById('cust-more').value = c.moreDetails || '';
-      if (document.getElementById('cust-slot') && c.slot) document.getElementById('cust-slot').value = c.slot;
-      showToast(Loaded ${c.name}'s details., 'info');
-    }
-
-    function renderPackingSlip() {
-      const select = document.getElementById('slip-order-select');
-      if (!select) return;
-      const { entries, subtotal, deliveryFee, grandTotal } = getCartTotals();
-      const custPreview = getCustomerFormData();
-
-      select.innerHTML = '';
-      if (entries.length > 0) {
-        const liveOpt = document.createElement('option');
-        liveOpt.value = 'LIVE_CART';
-        liveOpt.textContent = ⚡ Current Basket Preview (₹${grandTotal});
-        select.appendChild(liveOpt);
-      }
-
-      state.orders.forEach((ord) => {
-        const opt = document.createElement('option');
-        opt.value = ord.orderId;
-        opt.textContent = ${ord.orderId} — ${ord.customer.name} (₹${ord.total});
-        select.appendChild(opt);
+      appData.orders.unshift({
+        id: orderId,
+        time: new Date().toLocaleTimeString(),
+        name, phone, village, pay,
+        items, sub, del, total
       });
-
-      if (state.selectedSlipOrderId && [...select.options].some((o) => o.value === state.selectedSlipOrderId)) {
-        select.value = state.selectedSlipOrderId;
-      } else if (select.options.length > 0) {
-        select.value = select.options[0].value;
-      }
-[07-12-2026 09:45] Manish Sarma: const chosenValue = select.value;
-      state.selectedSlipOrderId = chosenValue;
-
-      const slipData = chosenValue === 'LIVE_CART'
-        ? {
-            orderId: 'LIVE-PREVIEW',
-            createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-            customer: {
-              name: custPreview.name || 'Customer Name',
-              phone: custPreview.phone || 'Phone',
-              village: custPreview.village || 'Village / Colony',
-              moreDetails: custPreview.moreDetails || '',
-              slot: custPreview.slot,
-              confirmMethod: custPreview.confirmMethod,
-              payMethod: custPreview.payMethod
-            },
-            items: entries,
-            subtotal,
-            deliveryFee,
-            total: grandTotal
-          }
-        : state.orders.find((o) => o.orderId === chosenValue) || state.orders[0];
-
-      if (!slipData) return;
-
-      document.getElementById('slip-order-id').textContent = #${slipData.orderId};
-      document.getElementById('slip-date').textContent = slipData.createdAt || '';
-      document.getElementById('slip-cust-name').textContent = slipData.customer.name || '—';
-      document.getElementById('slip-cust-phone').textContent = slipData.customer.phone ? 📞 ${slipData.customer.phone} : '';
-      document.getElementById('slip-cust-village').textContent = slipData.customer.village || '—';
-      document.getElementById('slip-cust-more').textContent = slipData.customer.moreDetails || '';
-      document.getElementById('slip-cust-confirm').textContent = ${slipData.customer.slot || ''} • ${slipData.customer.confirmMethod || ''};
-      document.getElementById('slip-cust-pay').textContent = slipData.customer.payMethod || 'Cash on Delivery (COD)';
-
-      const tbody = document.getElementById('slip-items-tbody');
-      if (tbody) {
-        tbody.innerHTML = !slipData.items || !slipData.items.length
-          ? '<tr><td colspan="4" class="py-4 text-center text-slate-400">No items</td></tr>'
-          : slipData.items.map((item) => 
-              <tr>
-                <td class="py-2 pr-2 font-bold text-slate-900">${item.label}</td>
-                <td class="py-2 px-2 font-mono text-xs font-bold text-sky-900">${item.farmerId}</td>
-                <td class="py-2 px-2 text-slate-700">${formatQty(item.qty, item.unitLabel)}</td>
-                <td class="py-2 pl-2 text-right font-bold text-slate-900">₹${item.price}</td>
-              </tr>
-            ).join('');
-      }
-
-      document.getElementById('slip-subtotal').textContent = ₹${slipData.subtotal};
-      document.getElementById('slip-delivery').textContent = slipData.deliveryFee === 0 ? 'FREE (₹0)' : ₹${slipData.deliveryFee};
-      document.getElementById('slip-total').textContent = ₹${slipData.total};
+      appData.slipId = orderId;
+      saveAll();
+      appSwitchTab('slip');
+      notify(`Order ${orderId} confirmed!`);
     }
 
-    function renderDailyRatesSection() {
-      const comboInput = document.getElementById('admin-combo-price');
-      const freeLimitInput = document.getElementById('admin-free-limit');
-      const delFeeInput = document.getElementById('admin-delivery-fee');
-      if (comboInput) comboInput.value = DAILY_COMBO.price;
-      if (freeLimitInput) freeLimitInput.value = FREE_DELIVERY_THRESHOLD;
-      if (delFeeInput) delFeeInput.value = STANDARD_DELIVERY_FEE;
+    function appShareWhatsApp() {
+      const { items, sub, del, total, isFree } = totals();
+      if (!items.length) return notify('Basket is empty!');
+      const lines = [
+        '❄️ *Frevege Order*',
+        ...items.map((i) => `• ${i.title} (${i.qtyText}) [${i.farmerId}] = ₹${i.price}`),
+        `Subtotal: ₹${sub} | Delivery: ${isFree ? 'FREE' : '₹' + del} | *Total: ₹${total}*`
+      ];
+      window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    }
 
-      const tbody = document.getElementById('daily-rates-tbody');
-      if (!tbody) return;
-
-      tbody.innerHTML = state.vegetables.map((veg) => {
-        const farmerOptions = state.farmers.map((f) => <option value="${f.id}" ${f.id === veg.farmerId ? 'selected' : ''}>${f.id}</option>).join('');
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-2 font-bold text-slate-900">
-              ${veg.emoji || '🥬'} ${veg.english} <span class="block text-[11px] font-normal text-slate-500">${veg.hindi} • ${veg.assamese}</span>
-[07-12-2026 09:45] Manish Sarma: </td>
-            <td class="py-2.5 px-2">
-              <select data-rate-farmer="${veg.id}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-xs font-bold">${farmerOptions}</select>
-            </td>
-            <td class="py-2.5 px-2 text-xs font-bold text-slate-600">${formatQty(veg.step, veg.unitLabel)}</td>
-            <td class="py-2.5 px-2">
-              <div class="inline-flex items-center border border-slate-300 rounded-lg bg-white px-2 py-1">
-                <span class="text-xs font-bold text-slate-500 mr-1">₹</span>
-                <input type="number" min="1" data-rate-price="${veg.id}" value="${veg.pricePerStep}" class="w-16 font-bold text-sm text-slate-900 focus:outline-none" />
+    function renderOrder() {
+      const { items, sub, del, total, isFree } = totals();
+      const note = document.getElementById('ord-delivery-note');
+      if (note) {
+        note.textContent = isFree
+          ? `🎉 FREE Delivery applied (Order > ₹${appData.freeLimit})`
+          : `🚚 Orders above ₹${appData.freeLimit} get FREE Delivery (₹${appData.delFee} below)`;
+      }
+      const list = document.getElementById('ord-items-list');
+      if (list) {
+        list.innerHTML = !items.length
+          ? '<p class="text-xs text-slate-400">No items selected.</p>'
+          : items.map((i) => `
+              <div class="flex justify-between items-center p-2 rounded-lg bg-slate-50 border text-xs">
+                <div><strong>${i.title}</strong> <span class="text-slate-500">(${i.qtyText} • ${i.farmerId})</span></div>
+                <strong class="text-sky-900">₹${i.price}</strong>
               </div>
-            </td>
-            <td class="py-2.5 px-2">
-              <input type="checkbox" data-rate-top="${veg.id}" ${veg.topRated ? 'checked' : ''} class="w-4 h-4 accent-violet-600 cursor-pointer" />
-            </td>
-            <td class="py-2.5 px-2">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold">
-                <input type="checkbox" data-rate-stock="${veg.id}" ${veg.inStock !== false ? 'checked' : ''} class="w-4 h-4 accent-emerald-600" />
-                <span>${veg.inStock !== false ? 'In Stock' : 'Out'}</span>
-              </label>
-            </td>
+            `).join('');
+      }
+      document.getElementById('ord-subtotal').textContent = `₹${sub}`;
+      document.getElementById('ord-delivery').textContent = isFree ? 'FREE (₹0)' : `₹${del}`;
+      document.getElementById('ord-grand').textContent = `₹${total}`;
+    }
+
+    function renderSlip() {
+      const sel = document.getElementById('slip-select');
+      if (sel) {
+        sel.innerHTML = appData.orders.map((o) => `<option value="${o.id}">${o.id} — ${o.name} (₹${o.total})</option>`).join('');
+        sel.value = appData.slipId || appData.orders[0]?.id || '';
+        appData.slipId = sel.value;
+      }
+      const o = appData.orders.find((x) => x.id === appData.slipId) || appData.orders[0];
+      if (!o) return;
+      document.getElementById('slip-id').textContent = `#${o.id}`;
+      document.getElementById('slip-time').textContent = o.time || '';
+      document.getElementById('slip-cname').textContent = o.name;
+      document.getElementById('slip-cphone').textContent = o.phone;
+      document.getElementById('slip-cvillage').textContent = o.village;
+      document.getElementById('slip-cpay').textContent = o.pay;
+      document.getElementById('slip-tbody').innerHTML = o.items.map((i) => `
+        <tr>
+          <td class="py-2 font-bold">${i.title}</td>
+          <td class="py-2 font-mono text-xs">${i.farmerId}</td>
+          <td class="py-2">${i.qtyText}</td>
+          <td class="py-2 text-right font-bold">₹${i.price}</td>
+        </tr>
+      `).join('');
+      document.getElementById('slip-sub').textContent = `₹${o.sub}`;
+      document.getElementById('slip-del').textContent = o.del === 0 ? 'FREE' : `₹${o.del}`;
+      document.getElementById('slip-tot').textContent = `₹${o.total}`;
+    }
+
+    function renderRates() {
+      document.getElementById('rate-combo-price').value = appData.comboPrice;
+      document.getElementById('rate-free-limit').value = appData.freeLimit;
+      document.getElementById('rate-del-fee').value = appData.delFee;
+      const tb = document.getElementById('rates-tbody');
+      if (tb) {
+        tb.innerHTML = appData.vegs.map((v) => `
+          <tr>
+            <td class="py-2 px-2 font-bold">${v.emoji} ${v.en} (${v.hi} / ${v.as})</td>
+            <td class="py-2 px-2 text-xs font-bold">${cleanQty(v.step, v.unit)}</td>
+            <td class="py-2 px-2"><input id="r-p-${v.id}" type="number" min="1" value="${v.rate}" class="w-20 px-2 py-1 border rounded font-bold" /></td>
+            <td class="py-2 px-2"><input id="r-s-${v.id}" type="checkbox" ${v.stock ? 'checked' : ''} class="w-4 h-4" /></td>
           </tr>
-        ;
-      }).join('');
-    }
-
-    function saveAllDailyRates() {
-      try {
-        const comboVal = parseFloat(document.getElementById('admin-combo-price')?.value);
-        const freeLimitVal = parseFloat(document.getElementById('admin-free-limit')?.value);
-        const delFeeVal = parseFloat(document.getElementById('admin-delivery-fee')?.value);
-
-        if (!isNaN(comboVal) && comboVal > 0) DAILY_COMBO.price = Math.round(comboVal);
-        if (!isNaN(freeLimitVal) && freeLimitVal >= 0) FREE_DELIVERY_THRESHOLD = Math.round(freeLimitVal);
-        if (!isNaN(delFeeVal) && delFeeVal >= 0) STANDARD_DELIVERY_FEE = Math.round(delFeeVal);
-
-        state.vegetables.forEach((veg) => {
-          const priceInput = document.querySelector([data-rate-price="${veg.id}"]);
-          const farmerSelect = document.querySelector([data-rate-farmer="${veg.id}"]);
-          const topCheckbox = document.querySelector([data-rate-top="${veg.id}"]);
-          const stockCheckbox = document.querySelector([data-rate-stock="${veg.id}"]`);
-
-          if (priceInput) {
-            const newPrice = parseFloat(priceInput.value);
-            if (!isNaN(newPrice) && newPrice > 0) veg.pricePerStep = Math.round(newPrice);
-          }
-          if (farmerSelect && farmerSelect.value) veg.farmerId = farmerSelect.value;
-          if (topCheckbox) veg.topRated = topCheckbox.checked;
-          if (stockCheckbox) veg.inStock = stockCheckbox.checked;
-
-          if (state.cart[veg.id]) {
-            if (veg.inStock === false) delete state.cart[veg.id];
-            else {
-              state.cart[veg.id].price = getItemPrice(veg, state.cart[veg.id].qty);
-              state.cart[veg.id].farmerId = veg.farmerId;
-            }
-          }
-        });
-
-        if (state.cart[DAILY_COMBO.id]) {
-          state.cart[DAILY_COMBO.id].price = state.cart[DAILY_COMBO.id].qty * DAILY_COMBO.price;
-        }
-
-        saveState();
-        renderDailyRatesSection();
-        renderTopRatedSection();
-        renderVegetableGrid();
-        updateCartSummaryUI();
-        showToast('✅ Daily rates and stock saved!');
-      } catch (err) {
-        console.error(err);
-        showToast('Error saving rates.', 'error');
+        `).join('');
       }
     }
 
-    function resetDefaultRates() {
-      DAILY_COMBO.price = 165;
-      FREE_DELIVERY_THRESHOLD = 250;
-      STANDARD_DELIVERY_FEE = 20;
-      state.vegetables = JSON.parse(JSON.stringify(INITIAL_VEGETABLES));
-      saveState();
-      renderDailyRatesSection();
-      renderTopRatedSection();
-      renderVegetableGrid();
-      updateCartSummaryUI();
-      showToast('Default rates restored.', 'info');
-    }
-[07-12-2026 09:45] Manish Sarma: function handleAddNewVegetable(event) {
-      event.preventDefault();
-      try {
-        const en = document.getElementById('new-veg-en').value.trim();
-        const hi = document.getElementById('new-veg-hi').value.trim();
-        const as = document.getElementById('new-veg-as').value.trim();
-        const price = parseFloat(document.getElementById('new-veg-price').value);
-        const [stepStr, unitLabel] = document.getElementById('new-veg-unit').value.split('|');
-        if (!en  !hi  !as  isNaN(price)  price <= 0) return;
-
-        state.vegetables.push({
-          id: veg-${Date.now().toString().slice(-4)},
-          english: en,
-          hindi: hi,
-          assamese: as,
-          rating: 4.8,
-          topRated: false,
-          inStock: true,
-          farmerId: state.farmers[0]?.id || 'KISAN-01',
-          village: state.farmers[0]?.village || 'Local Farm',
-          unitLabel: unitLabel || 'kg',
-          step: parseFloat(stepStr) || 0.5,
-          pricePerStep: Math.round(price),
-          emoji: '🥬',
-          note: 'Fresh seasonal harvest'
-        });
-
-        event.target.reset();
-        saveState();
-        renderDailyRatesSection();
-        renderVegetableGrid();
-        showToast(Added "${en}" to list!);
-      } catch (err) {
-        console.error(err);
-        showToast('Error adding vegetable.', 'error');
-      }
+    function appSaveRates() {
+      appData.comboPrice = Math.max(1, Number(document.getElementById('rate-combo-price').value) || 165);
+      appData.freeLimit = Math.max(0, Number(document.getElementById('rate-free-limit').value) || 250);
+      appData.delFee = Math.max(0, Number(document.getElementById('rate-del-fee').value) || 20);
+      appData.vegs.forEach((v) => {
+        const pEl = document.getElementById('r-p-' + v.id);
+        const sEl = document.getElementById('r-s-' + v.id);
+        if (pEl) v.rate = Math.max(1, Number(pEl.value) || v.rate);
+        if (sEl) v.stock = sEl.checked;
+      });
+      saveAll();
+      renderAll();
+      notify('Daily rates saved!');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      setLanguage(state.lang || 'en');
-      renderTopRatedSection();
-      renderVegetableGrid();
-      updateCartSummaryUI();
-      switchTab(state.activeTab || 'home');
-    });
+    function renderAll() {
+      const { items, sub } = totals();
+      const hc = document.getElementById('hdr-count');
+      const ht = document.getElementById('hdr-total');
+      if (hc) hc.textContent = String(items.length);
+      if (ht) ht.textContent = `₹${sub}`;
+
+      if (appData.tab === 'home') renderHome();
+      else if (appData.tab === 'kishan') renderKishan();
+      else if (appData.tab === 'order') renderOrder();
+      else if (appData.tab === 'slip') renderSlip();
+      else if (appData.tab === 'rates') renderRates();
+    }
+
+    loadAll();
+    appSetLang(appData.lang);
+    appSwitchTab(appData.tab);
   </script>
 </body>
 </html>
-`
